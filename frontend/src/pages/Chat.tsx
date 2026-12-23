@@ -45,7 +45,7 @@ export function ChatPage() {
           </Link>
         ))}
       </aside>
-      <section className={`flex min-h-0 flex-col ${id ? "" : "hidden md:flex"}`}>
+      <section className={`flex min-h-0 min-w-0 flex-col ${id ? "" : "hidden md:flex"}`}>
         {active ? <Thread conv={active} /> : id && convs.isLoading ? <Loading /> : <div className="m-auto p-6"><Empty title={t("chat.pick")} /></div>}
       </section>
     </div>

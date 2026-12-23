@@ -4,6 +4,8 @@
 
 # বাসা দেখো (BasaDekho)
 
+**Live site: [basadekho.vercel.app](https://basadekho.vercel.app)**
+
 A full-stack rental platform for Bangladesh, in Bangla. It takes landlords and tenants from the to-let post all the way to monthly bills, so tenants can look properly before they rent: **জেনেশুনে ভাড়া নাও।**
 
 ## Features
@@ -16,6 +18,30 @@ A full-stack rental platform for Bangladesh, in Bangla. It takes landlords and t
 - **Monthly bills** for rent, gas, water, electricity and more, with payment confirmation and due-date reminders
 - **Two-way reviews**: tenants review the home, landlords review the tenant
 - **Admin panel** in Bangla, themed to match the site, for handling reports and moderation
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/search.webp" alt="House search with filters and to-let posts" width="100%">
+</p>
+
+| To-let post | Landlord's posts |
+|:---:|:---:|
+| <img src="docs/screenshots/listing.webp" alt="A to-let post with photos, rent and advance"> | <img src="docs/screenshots/landlord-posts.webp" alt="A landlord's own to-let posts"> |
+| **Live chat** | **Monthly bills** |
+| <img src="docs/screenshots/chat.webp" alt="Chat between a tenant and a landlord"> | <img src="docs/screenshots/bills.webp" alt="Monthly bills with payment status"> |
+
+**On a phone**
+
+<p align="center">
+  <img src="docs/screenshots/mobile-search.webp" alt="House search on a phone" width="30%">
+  &nbsp;
+  <img src="docs/screenshots/mobile-listing.webp" alt="A to-let post on a phone" width="30%">
+  &nbsp;
+  <img src="docs/screenshots/mobile-bills.webp" alt="Monthly bills on a phone" width="30%">
+</p>
+
+<sub>Screenshots use demo data.</sub>
 
 ## Tech stack
 
@@ -79,4 +105,4 @@ cd frontend && npm run typecheck && npm run build
 
 ## Deployment
 
-The API runs on Render (`render.yaml`), the site on Vercel (`frontend/vercel.json`), the database on Neon and files on Cloudinary. `backend/.env.example` lists every setting.
+The API runs on Render (`render.yaml`), the site on Vercel (`frontend/vercel.json`), the database on Neon and files on Cloudinary. Monthly bills and reminders are started by an outside scheduler calling a secret-protected endpoint (`backend/core/cron.py`), so no background worker is needed. `backend/.env.example` lists every setting.
