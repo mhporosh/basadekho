@@ -1,0 +1,229 @@
+/* বাসা দেখো admin theme: the site's colours (frontend/src/index.css) on top of Django's admin.
+   Django's admin is styled through CSS variables, so most of the theme is just new values. */
+
+/* Hind Siliguri, the site's font (copied from @fontsource/hind-siliguri). */
+@font-face { font-family: "Hind Siliguri"; font-weight: 400; font-display: swap; src: url("fonts/hind-siliguri-bengali-400-normal.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 500; font-display: swap; src: url("fonts/hind-siliguri-bengali-500-normal.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 600; font-display: swap; src: url("fonts/hind-siliguri-bengali-600-normal.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 700; font-display: swap; src: url("fonts/hind-siliguri-bengali-700-normal.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 400; font-display: swap; src: url("fonts/hind-siliguri-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 500; font-display: swap; src: url("fonts/hind-siliguri-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 600; font-display: swap; src: url("fonts/hind-siliguri-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 700; font-display: swap; src: url("fonts/hind-siliguri-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+html[data-theme],
+:root {
+    /* site palette */
+    --bd-cream: #fbf5e9;
+    --bd-sand: #ead9c2;
+    --bd-sand-light: #f4ead9;
+    --bd-door: #ba5c2b;
+    --bd-door-dark: #9c4a20;
+    --bd-door-light: #e08a55;
+    --bd-wood: #48291d;
+    --bd-wood-soft: #6b4a3a;
+    --bd-ok: #3f6b35;
+    --bd-warn: #9a6700;
+    --bd-bad: #a3301f;
+    --bd-card: #fffdf8;
+
+    /* Django admin variables */
+    --primary: var(--bd-door);
+    --secondary: var(--bd-wood);
+    --accent: var(--bd-door-light);
+    --primary-fg: #fff;
+
+    --body-fg: var(--bd-wood);
+    --body-bg: var(--bd-card);
+    --body-quiet-color: #8a6f60;
+    --body-medium-color: var(--bd-wood-soft);
+    --body-loud-color: #2e1911;
+
+    --header-color: var(--bd-cream);
+    --header-branding-color: var(--bd-cream);
+    --header-bg: var(--bd-wood);
+    --header-link-color: var(--bd-cream);
+
+    --breadcrumbs-fg: var(--bd-wood-soft);
+    --breadcrumbs-link-fg: var(--bd-door);
+    --breadcrumbs-bg: var(--bd-sand-light);
+
+    --link-fg: var(--bd-door);
+    --link-hover-color: var(--bd-door-dark);
+    --link-selected-fg: var(--bd-wood);
+
+    --hairline-color: #f0e4d2;
+    --border-color: var(--bd-sand);
+
+    --error-fg: var(--bd-bad);
+
+    --message-success-bg: #e8f0e1;
+    --message-warning-bg: #fbf0d4;
+    --message-error-bg: #f8e1dc;
+
+    --darkened-bg: #f8f0e3;
+    --selected-bg: #efe2cd;
+    --selected-row: #fbefdc;
+
+    --button-fg: #fff;
+    --button-bg: var(--bd-wood-soft);
+    --button-hover-bg: var(--bd-wood);
+    --default-button-bg: var(--bd-door);
+    --default-button-hover-bg: var(--bd-door-dark);
+    --close-button-bg: #8a6f60;
+    --close-button-hover-bg: var(--bd-wood-soft);
+    --delete-button-bg: var(--bd-bad);
+    --delete-button-hover-bg: #85271a;
+
+    --object-tools-fg: #fff;
+    --object-tools-bg: var(--bd-door);
+    --object-tools-hover-bg: var(--bd-door-dark);
+
+    --font-family-primary: "Hind Siliguri", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+    color-scheme: light;
+}
+
+/* Page: cream like the site, a little larger text for Bangla. */
+html, body { background: var(--bd-cream); }
+body { font-size: 0.9375rem; line-height: 1.55; }
+
+/* Header: wood with a faint grain, as on the site. */
+#header {
+    background-color: var(--bd-wood);
+    background-image: repeating-linear-gradient(100deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 9px);
+    box-shadow: 0 2px 6px rgb(72 41 29 / 0.25);
+    padding: 10px 40px;
+}
+#site-name { margin: 0; }
+.bd-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.bd-brand:hover, .bd-brand:focus { text-decoration: none; }
+.bd-logo { height: 40px; width: auto; display: block; }
+.bd-logo-text { font-size: 1.5rem; font-weight: 700; color: var(--bd-cream); }
+.bd-badge {
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    color: var(--bd-cream);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    letter-spacing: 0;
+}
+#user-tools { font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+#user-tools a, #logout-form button { border-bottom: none; color: var(--bd-cream); }
+#user-tools a:hover, #logout-form button:hover { color: var(--bd-door-light); text-decoration: none; }
+
+/* Breadcrumbs */
+div.breadcrumbs { border-bottom: 1px solid var(--bd-sand); padding: 10px 40px; }
+
+/* Headings */
+#content h1 { color: var(--bd-wood); font-weight: 700; }
+h2, h3 { color: var(--bd-wood); }
+
+/* Cards: modules, tables and the sidebar look like the site's cards. */
+.module {
+    background: var(--bd-card);
+    border: 1px solid var(--bd-sand);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 var(--bd-sand);
+}
+.module h2, .module caption, .inline-group h2 {
+    background: var(--bd-sand-light);
+    color: var(--bd-wood);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.module caption a.section, .module h2 a { color: var(--bd-wood); }
+/* Section headings inside forms (fieldsets, inline groups such as the post's photos) */
+fieldset .fieldset-heading, fieldset .inline-heading, :not(.inline-related) .collapse summary {
+    background: var(--bd-sand-light);
+    border-color: var(--bd-sand);
+    color: var(--bd-wood);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+#content-related { background: transparent; }
+.module caption a.section:hover { color: var(--bd-door); }
+#nav-sidebar .module { overflow: visible; }
+#nav-sidebar { background: var(--bd-cream); border-right-color: var(--bd-sand); }
+#nav-sidebar .current-app .section:link, #nav-sidebar .current-app .section:visited { color: var(--bd-door); }
+#nav-sidebar .current-model { background: var(--selected-row); }
+#nav-filter { border-radius: 8px; border-color: var(--bd-sand); background: #fff; }
+.toggle-nav-sidebar { background: var(--bd-cream); border-color: var(--bd-sand); color: var(--bd-wood-soft); }
+.toggle-nav-sidebar:hover, .toggle-nav-sidebar:focus { background: var(--bd-sand-light); }
+thead th, tfoot td { background: var(--bd-sand-light); color: var(--bd-wood-soft); border-color: var(--bd-sand); }
+thead th a:link, thead th a:visited { color: var(--bd-wood-soft); }
+#changelist table thead th, table thead th.sorted { background: var(--bd-sand-light); }
+td, th { border-bottom-color: var(--hairline-color); }
+tr:nth-child(even) td { background: transparent; }
+#changelist .actions { background: var(--bd-sand-light); border-color: var(--bd-sand); }
+#changelist-filter { border-radius: 12px; border: 1px solid var(--bd-sand); background: var(--bd-card); }
+#changelist-filter h2 { background: var(--bd-sand-light); color: var(--bd-wood); text-transform: none; letter-spacing: 0; border-radius: 12px 12px 0 0; }
+#changelist-filter h3 { color: var(--bd-wood); }
+#changelist-filter li.selected a { color: var(--bd-door); }
+#toolbar { background: var(--bd-sand-light); border-color: var(--bd-sand); border-radius: 12px 12px 0 0; }
+
+/* Inputs: white with the site's sand border and orange focus. */
+input[type=text], input[type=password], input[type=email], input[type=url], input[type=number],
+input[type=tel], input[type=search], textarea, select, .vTextField {
+    background: #fff;
+    border: 1px solid var(--bd-sand);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--bd-door);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(186 92 43 / 0.18);
+}
+:focus-visible { outline: 2px solid var(--bd-door); outline-offset: 2px; }
+
+/* Buttons: rounded like the site's. */
+.button, input[type=submit], input[type=button], .submit-row input, a.button, button.button {
+    border-radius: 8px;
+    font-family: var(--font-family-primary);
+    font-weight: 600;
+    padding: 8px 16px;
+}
+.submit-row { background: var(--bd-sand-light); border: 1px solid var(--bd-sand); border-radius: 12px; }
+.submit-row a.deletelink { border-radius: 8px; }
+.object-tools a:link, .object-tools a:visited { border-radius: 999px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+/* Messages */
+ul.messagelist li { border-radius: 8px; margin-bottom: 6px; }
+ul.messagelist li.success { background-color: var(--message-success-bg); color: var(--bd-ok); }
+ul.messagelist li.warning { background-color: var(--message-warning-bg); color: var(--bd-warn); }
+ul.messagelist li.error { background-color: var(--message-error-bg); color: var(--bd-bad); }
+.errornote { border-radius: 8px; border-color: var(--bd-bad); background: var(--message-error-bg); color: var(--bd-bad); }
+
+/* Dashboard "Recent actions" and selector/calendar widgets */
+#recent-actions-module h3 { color: var(--bd-wood-soft); }
+.selector-chosen h2, .selector-available h2 { background: var(--bd-sand-light); color: var(--bd-wood); }
+.calendar caption, .calendarbox h2 { background: var(--bd-wood); color: var(--bd-cream); }
+.calendar td.selected a, .calendar td a:active { background: var(--bd-door); color: #fff; }
+.calendar td a:hover { background: var(--bd-door-light); color: #fff; }
+
+/* Login page */
+body.login { background: var(--bd-cream); }
+.login #container {
+    border: 1px solid var(--bd-sand);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 var(--bd-sand), 0 12px 30px rgb(72 41 29 / 0.08);
+}
+.login #header { padding: 16px 24px; justify-content: center; }
+.login #content { padding: 24px 28px 28px; }
+.login .submit-row { background: none; border: none; padding: 1em 0 0; margin: 0; }
+.login .submit-row input { width: 100%; padding: 10px 16px; background: var(--bd-door); }
+.login .submit-row input:hover { background: var(--bd-door-dark); }
+
+/* Footer spacing */
+#footer { padding: 20px 40px; }
+
+@media (max-width: 1024px) {
+    #header, div.breadcrumbs { padding-left: 15px; padding-right: 15px; }
+    .bd-logo { height: 32px; }
+}

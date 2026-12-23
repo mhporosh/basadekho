@@ -1,0 +1,204 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+
+import { api } from "../lib/api";
+import { useAuth } from "../lib/auth";
+import { ago } from "../lib/format";
+import { notificationLink, notificationText } from "../lib/notifications";
+import type { Conversation, Notification, Paginated } from "../lib/types";
+import { Logo } from "./Logo";
+
+function Dot({ n }: { n: number }) {
+  if (!n) return null;
+  return (
+    <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-door px-1 text-xs font-bold text-white">
+      {n > 99 ? "99+" : new Intl.NumberFormat("bn-BD").format(n)}
+    </span>
+  );
+}
+
+function useUnreadChats(enabled: boolean) {
+  const { data } = useQuery({ queryKey: ["conversations"], queryFn: () => api<Conversation[]>("/conversations/"), enabled });
+  return (data ?? []).reduce((s, c) => s + c.unread_count, 0);
+}
+
+function Bell() {
+  const { t } = useTranslation();
+  const nav = useNavigate();
+  const qc = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const count = useQuery({
+    queryKey: ["notifications", "count"],
+    queryFn: () => api<{ count: number }>("/notifications/unread-count/"),
+  });
+  const list = useQuery({
+    queryKey: ["notifications", "recent"],
+    queryFn: () => api<Paginated<Notification>>("/notifications/"),
+    enabled: open,
+  });
+  useEffect(() => {
+    const close = (e: MouseEvent) => box.current && !box.current.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
+
+  const go = async (n: Notification) => {
+    setOpen(false);
+    if (!n.read_at) {
+      await api(`/notifications/${n.id}/read/`, { method: "POST" });
+      qc.invalidateQueries({ queryKey: ["notifications"] });
+    }
+    nav(notificationLink(n));
+  };
+
+  return (
+    <div className="relative" ref={box}>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="relative rounded-lg p-2 text-cream hover:bg-white/10"
+        aria-label={t("nav.notifications")}
+      >
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </svg>
+        {!!count.data?.count && (
+          <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-door px-1 text-xs font-bold text-white">
+            {new Intl.NumberFormat("bn-BD").format(count.data.count)}
+          </span>
+        )}
+      </button>
+      {open && (
+        <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-xl border border-sand bg-cream text-wood shadow-xl">
+          <div className="flex items-center justify-between border-b border-sand px-4 py-2">
+            <span className="font-semibold">{t("nav.notifications")}</span>
+            <Link to="/notifications" onClick={() => setOpen(false)} className="text-sm text-door hover:underline">
+              {t("common.see_all")}
+            </Link>
+          </div>
+          <div className="max-h-96 overflow-y-auto">
+            {list.data?.results.length === 0 && <p className="px-4 py-6 text-center text-wood-soft">{t("notif.none")}</p>}
+            {list.data?.results.slice(0, 8).map((n) => (
+              <button
+                key={n.id}
+                onClick={() => go(n)}
+                className={`block w-full border-b border-sand/60 px-4 py-3 text-left hover:bg-sand-light ${n.read_at ? "" : "bg-sand-light/60"}`}
+              >
+                <span className="block text-sm">{notificationText(n, t)}</span>
+                <span className="text-xs text-wood-soft">{ago(n.created_at)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Layout() {
+  const { t } = useTranslation();
+  // Logged-out visitors get the same layout with only search and login links.
+  const { user: me, loading, logout } = useAuth();
+  const here = useLocation();
+  const unreadChats = useUnreadChats(!!me);
+  const [menu, setMenu] = useState(false);
+
+  const links: { to: string; label: string; show: boolean; badge?: number }[] = [
+    { to: "/", label: t("nav.search"), show: true },
+    { to: "/saved", label: t("nav.saved"), show: !!me?.is_tenant },
+    { to: "/landlord/properties", label: t("nav.properties"), show: !!me?.is_landlord },
+    { to: "/landlord/listings", label: t("nav.my_listings"), show: !!me?.is_landlord },
+    { to: "/requests", label: t("nav.requests"), show: !!me },
+    { to: "/chat", label: t("nav.chat"), show: !!me, badge: unreadChats },
+    { to: "/tenancies", label: t("nav.tenancies"), show: !!me },
+    { to: "/bills", label: t("nav.bills"), show: !!me },
+  ];
+  // On the login/register pages, keep the page the visitor came from; elsewhere, come back here.
+  const onLogin = here.pathname === "/login";
+  const onRegister = here.pathname === "/register";
+  const back = onLogin || onRegister ? (here.state ?? { from: "/" }) : { from: here.pathname + here.search };
+  const navCls = ({ isActive }: { isActive: boolean }) =>
+    `flex items-center whitespace-nowrap rounded-lg px-3 py-2 font-medium ${isActive ? "bg-white/15 text-white" : "text-cream/85 hover:bg-white/10 hover:text-white"}`;
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-30 bg-wood bg-[repeating-linear-gradient(100deg,rgb(255_255_255/0.025)_0_2px,transparent_2px_9px)] shadow-md">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
+          <Link to="/" className="shrink-0">
+            <Logo light />
+          </Link>
+          <nav className="ml-4 hidden flex-1 items-center gap-1 lg:flex">
+            {links.filter((l) => l.show).map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navCls}>
+                {l.label}
+                <Dot n={l.badge ?? 0} />
+              </NavLink>
+            ))}
+          </nav>
+          {me ? (
+            <div className="ml-auto flex items-center gap-1">
+              <Bell />
+              <Link to="/profile" className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-cream hover:bg-white/10" title={t("nav.profile")}>
+                {me.photo ? (
+                  <img src={me.photo} alt="" className="h-8 w-8 rounded-full object-cover" />
+                ) : (
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-door font-bold text-white">{me.full_name.slice(0, 1)}</span>
+                )}
+                <span className="hidden max-w-32 truncate md:inline">{me.full_name}</span>
+              </Link>
+              <button onClick={() => setMenu((m) => !m)} className="rounded-lg p-2 text-cream hover:bg-white/10 lg:hidden" aria-label="menu">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          ) : (
+            !loading && (
+              <div className="ml-auto flex items-center gap-2">
+                {/* On phones the nav bar is hidden; on login/register there is room for বাসা খুঁজুন here. */}
+                {(onLogin || onRegister) && (
+                  <Link to="/" className="whitespace-nowrap rounded-lg px-3 py-2 font-medium text-cream hover:bg-white/10 lg:hidden">
+                    {t("nav.search")}
+                  </Link>
+                )}
+                {!onLogin && (
+                  <Link to="/login" state={back} className="whitespace-nowrap rounded-lg px-3 py-2 font-medium text-cream hover:bg-white/10">
+                    {t("auth.login")}
+                  </Link>
+                )}
+                {!onRegister && (
+                  <Link to="/register" state={back} className="whitespace-nowrap rounded-lg bg-door px-3 py-2 font-medium text-white hover:bg-door-dark">
+                    {t("auth.register")}
+                  </Link>
+                )}
+              </div>
+            )
+          )}
+        </div>
+        {menu && me && (
+          <nav className="grid grid-cols-2 gap-1 border-t border-white/10 px-4 py-3 lg:hidden" onClick={() => setMenu(false)}>
+            {links.filter((l) => l.show).map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navCls}>
+                {l.label}
+                <Dot n={l.badge ?? 0} />
+              </NavLink>
+            ))}
+            <button onClick={logout} className="rounded-lg px-3 py-2 text-left text-cream/85 hover:bg-white/10">
+              {t("nav.logout")}
+            </button>
+          </nav>
+        )}
+      </header>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+        <Outlet />
+      </main>
+      <footer className="border-t border-sand bg-sand-light/50 py-6 text-center text-sm text-wood-soft">
+        <p>
+          <span className="font-semibold text-wood">{t("app.name")}</span> · {t("app.tagline")}
+        </p>
+      </footer>
+    </div>
+  );
+}

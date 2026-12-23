@@ -1,0 +1,224 @@
+# Bangla for Django strings that Django's own bn catalog leaves empty or lacks (djangojs).
+# msgids match Django 5.2. Edit here, then run: python manage.py compile_translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- contrib/admin/djangojs.po
+msgid "Type into this box to filter down the list of available %s."
+msgstr "সম্ভাব্য %s-এর তালিকা ছোট করতে এই বক্সে লিখুন।"
+
+msgid "%(sel)s of %(cnt)s selected"
+msgid_plural "%(sel)s of %(cnt)s selected"
+msgstr[0] "%(cnt)sটির মধ্যে %(sel)sটি বাছাই করা হয়েছে"
+msgstr[1] "%(cnt)sটির মধ্যে %(sel)sটি বাছাই করা হয়েছে"
+
+msgid "You have unsaved changes on individual editable fields. If you run an action, your unsaved changes will be lost."
+msgstr "কিছু ঘরে পরিবর্তন এখনো সেভ করা হয়নি। এখন কোনো কাজ চালালে সেই পরিবর্তন হারিয়ে যাবে।"
+
+msgid "You have selected an action, but you haven’t saved your changes to individual fields yet. Please click OK to save. You’ll need to re-run the action."
+msgstr "আপনি একটি কাজ বেছেছেন, কিন্তু ঘরগুলোর পরিবর্তন এখনো সেভ করেননি। সেভ করতে OK চাপুন, তারপর কাজটি আবার চালাতে হবে।"
+
+msgid "You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking for the Go button rather than the Save button."
+msgstr "আপনি একটি কাজ বেছেছেন, কোনো ঘরে পরিবর্তন করেননি। সম্ভবত আপনার দরকার “সেভ” নয়, “চালান” বোতাম।"
+
+msgid "Choose a Time"
+msgstr "সময় বেছে নিন"
+
+msgid "6 p.m."
+msgstr "সন্ধ্যা ৬টা"
+
+msgid "Choose a Date"
+msgstr "তারিখ বেছে নিন"
+
+msgid "January"
+msgstr "জানুয়ারি"
+
+msgid "February"
+msgstr "ফেব্রুয়ারি"
+
+msgid "March"
+msgstr "মার্চ"
+
+msgid "April"
+msgstr "এপ্রিল"
+
+msgid "May"
+msgstr "মে"
+
+msgid "June"
+msgstr "জুন"
+
+msgid "July"
+msgstr "জুলাই"
+
+msgid "August"
+msgstr "আগস্ট"
+
+msgid "September"
+msgstr "সেপ্টেম্বর"
+
+msgid "October"
+msgstr "অক্টোবর"
+
+msgid "November"
+msgstr "নভেম্বর"
+
+msgid "December"
+msgstr "ডিসেম্বর"
+
+msgctxt "one letter Sunday"
+msgid "S"
+msgstr "র"
+
+msgctxt "one letter Monday"
+msgid "M"
+msgstr "সো"
+
+msgctxt "one letter Tuesday"
+msgid "T"
+msgstr "ম"
+
+msgctxt "one letter Wednesday"
+msgid "W"
+msgstr "বু"
+
+msgctxt "one letter Thursday"
+msgid "T"
+msgstr "বৃ"
+
+msgctxt "one letter Friday"
+msgid "F"
+msgstr "শু"
+
+msgctxt "one letter Saturday"
+msgid "S"
+msgstr "শ"
+
+msgid "%s selected option not visible"
+msgid_plural "%s selected options not visible"
+msgstr[0] "বাছাই করা %sটি বিকল্প দেখা যাচ্ছে না"
+msgstr[1] "বাছাই করা %sটি বিকল্প দেখা যাচ্ছে না"
+
+msgid "(click to clear)"
+msgstr "(মুছতে ক্লিক করুন)"
+
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "বেছে নিয়ে \"বাছাই\" তীর বোতামে চাপ দিয়ে %s যোগ করুন।"
+
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "বেছে নিয়ে \"বাদ দিন\" তীর বোতামে চাপ দিয়ে %s বাদ দিন।"
+
+msgid "Choose all %s"
+msgstr "সব %s বাছাই করুন"
+
+msgid "Choose selected %s"
+msgstr "বাছাই করা %s যোগ করুন"
+
+msgid "Remove all %s"
+msgstr "সব %s বাদ দিন"
+
+msgid "Remove selected %s"
+msgstr "বাছাই করা %s বাদ দিন"
+
+msgid "Type into this box to filter down the list of selected %s."
+msgstr "বাছাই করা %s-এর তালিকা ছোট করতে এই বক্সে লিখুন।"
+
+msgid "Sunday"
+msgstr "রবিবার"
+
+msgid "Monday"
+msgstr "সোমবার"
+
+msgid "Tuesday"
+msgstr "মঙ্গলবার"
+
+msgid "Wednesday"
+msgstr "বুধবার"
+
+msgid "Thursday"
+msgstr "বৃহস্পতিবার"
+
+msgid "Friday"
+msgstr "শুক্রবার"
+
+msgid "Saturday"
+msgstr "শনিবার"
+
+msgctxt "abbrev. day Sunday"
+msgid "Sun"
+msgstr "রবি"
+
+msgctxt "abbrev. day Monday"
+msgid "Mon"
+msgstr "সোম"
+
+msgctxt "abbrev. day Tuesday"
+msgid "Tue"
+msgstr "মঙ্গল"
+
+msgctxt "abbrev. day Wednesday"
+msgid "Wed"
+msgstr "বুধ"
+
+msgctxt "abbrev. day Thursday"
+msgid "Thur"
+msgstr "বৃহঃ"
+
+msgctxt "abbrev. day Friday"
+msgid "Fri"
+msgstr "শুক্র"
+
+msgctxt "abbrev. day Saturday"
+msgid "Sat"
+msgstr "শনি"
+
+msgctxt "abbrev. month January"
+msgid "Jan"
+msgstr "জানু"
+
+msgctxt "abbrev. month February"
+msgid "Feb"
+msgstr "ফেব্রু"
+
+msgctxt "abbrev. month March"
+msgid "Mar"
+msgstr "মার্চ"
+
+msgctxt "abbrev. month April"
+msgid "Apr"
+msgstr "এপ্রি"
+
+msgctxt "abbrev. month May"
+msgid "May"
+msgstr "মে"
+
+msgctxt "abbrev. month June"
+msgid "Jun"
+msgstr "জুন"
+
+msgctxt "abbrev. month July"
+msgid "Jul"
+msgstr "জুলা"
+
+msgctxt "abbrev. month August"
+msgid "Aug"
+msgstr "আগ"
+
+msgctxt "abbrev. month September"
+msgid "Sep"
+msgstr "সেপ্টে"
+
+msgctxt "abbrev. month October"
+msgid "Oct"
+msgstr "অক্টো"
+
+msgctxt "abbrev. month November"
+msgid "Nov"
+msgstr "নভে"
+
+msgctxt "abbrev. month December"
+msgid "Dec"
+msgstr "ডিসে"

@@ -1,0 +1,3 @@
+# Only for running on MySQL 8 (DB_ENGINE=mysql). Needs MySQL client libraries to build.
+-r requirements.txt
+mysqlclient>=2.2

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">BasaDekho</title>
+<g id="home-search">
+<path fill="#48291D" d="M117 27Q128 17.4 139 27L236.7 112.2A13 13 0 0 1 219.6 131.8L217 129.5V189A12 12 0 0 1 193 189V108.5L128 51.5L63 108.5V189A12 12 0 0 1 39 189V129.5L36.4 131.8A13 13 0 0 1 19.3 112.2Z"/>
+<path fill="#BA5C2B" fill-rule="evenodd" d="M169.94 183.38A52 52 0 1 0 153.38 199.94L179.73 226.3A11.7 11.7 0 0 0 196.28 209.75Z
+M104 129h13q5 0 5 5v13q0 5 -5 5h-13q-5 0 -5 -5v-13q0 -5 5 -5Z
+M135 129h13q5 0 5 5v13q0 5 -5 5h-13q-5 0 -5 -5v-13q0 -5 5 -5Z
+M104 160h13q5 0 5 5v13q0 5 -5 5h-13q-5 0 -5 -5v-13q0 -5 5 -5Z
+M135 160h13q5 0 5 5v13q0 5 -5 5h-13q-5 0 -5 -5v-13q0 -5 5 -5Z"/>
+</g></svg>

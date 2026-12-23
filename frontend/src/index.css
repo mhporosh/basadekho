@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@fontsource/hind-siliguri/400.css";
+@import "@fontsource/hind-siliguri/500.css";
+@import "@fontsource/hind-siliguri/600.css";
+@import "@fontsource/hind-siliguri/700.css";
+
+/* Colours from the logo (design §8). Used as Tailwind classes: bg-cream, text-wood, bg-door … */
+@theme {
+  --color-cream: #fbf5e9;       /* page background */
+  --color-sand: #ead9c2;        /* cards, borders, sections */
+  --color-sand-light: #f4ead9;
+  --color-door: #ba5c2b;        /* primary buttons and icons */
+  --color-door-dark: #9c4a20;
+  --color-wood: #48291d;        /* text, headings, menu */
+  --color-wood-soft: #6b4a3a;
+  --color-ok: #3f6b35;
+  --color-warn: #9a6700;
+  --color-bad: #a3301f;
+  --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Page colours and font size are classes on <html>/<body> in index.html. */
+@layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-door;
+  }
+}

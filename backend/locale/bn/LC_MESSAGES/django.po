@@ -1,0 +1,525 @@
+# Bangla for Django strings that Django's own bn catalog leaves empty or lacks (django).
+# msgids match Django 5.2. Edit here, then run: python manage.py compile_translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- contrib/admin/django.po
+msgid "Please enter the correct %(username)s and password for a staff account. Note that both fields may be case-sensitive."
+msgstr "স্টাফ account-এর সঠিক %(username)s ও পাসওয়ার্ড দিন। খেয়াল রাখুন, বড়-ছোট হাতের অক্ষর আলাদা ধরা হতে পারে।"
+
+msgid "Addition"
+msgstr "যোগ"
+
+msgid "Deletion"
+msgstr "মুছে ফেলা"
+
+msgid "content type"
+msgstr "কনটেন্ট টাইপ"
+
+msgid "Added {name} “{object}”."
+msgstr "{name} “{object}” যোগ করা হয়েছে।"
+
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "{name} “{object}”-এর {fields} পরিবর্তন করা হয়েছে।"
+
+msgid "Changed {fields}."
+msgstr "{fields} পরিবর্তন করা হয়েছে।"
+
+msgid "Deleted {name} “{object}”."
+msgstr "{name} “{object}” মুছে ফেলা হয়েছে।"
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "একাধিক বেছে নিতে “Control” (Mac-এ “Command”) চেপে ধরে ক্লিক করুন।"
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} “{obj}” সফলভাবে যোগ হয়েছে।"
+
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” সফলভাবে পরিবর্তন হয়েছে। নিচে আবার সম্পাদনা করতে পারেন।"
+
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "{name} “{obj}” সফলভাবে পরিবর্তন হয়েছে। নিচে আরেকটি {name} যোগ করতে পারেন।"
+
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} “{obj}” সফলভাবে পরিবর্তন হয়েছে।"
+
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s “%(obj)s” সফলভাবে মুছে ফেলা হয়েছে।"
+
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "ID “%(key)s”-এর কোনো %(name)s নেই। হয়তো মুছে ফেলা হয়েছে?"
+
+msgid "View %s"
+msgstr "%s দেখুন"
+
+msgid "%(count)s %(name)s was changed successfully."
+msgid_plural "%(count)s %(name)s were changed successfully."
+msgstr[0] "%(count)sটি %(name)s সফলভাবে পরিবর্তন হয়েছে।"
+msgstr[1] "%(count)sটি %(name)s সফলভাবে পরিবর্তন হয়েছে।"
+
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)sটি বাছাই করা হয়েছে"
+msgstr[1] "%(total_count)sটি বাছাই করা হয়েছে"
+
+msgid "%(class_name)s %(instance)s"
+msgstr "%(class_name)s %(instance)s"
+
+msgid "Deleting %(class_name)s %(instance)s would require deleting the following protected related objects: %(related_objects)s"
+msgstr "%(class_name)s %(instance)s মুছতে হলে নিচের সুরক্ষিত সম্পর্কিত তথ্যও মুছতে হবে: %(related_objects)s"
+
+msgid "%(app)s administration"
+msgstr "%(app)s পরিচালনা"
+
+msgid "There’s been an error. It’s been reported to the site administrators via email and should be fixed shortly. Thanks for your patience."
+msgstr "একটি সমস্যা হয়েছে। সাইটের দায়িত্বপ্রাপ্তদের email-এ জানানো হয়েছে, শিগগিরই ঠিক করা হবে। ধৈর্যের জন্য ধন্যবাদ।"
+
+msgid "View site"
+msgstr "সাইট দেখুন"
+
+msgid "Clear all filters"
+msgstr "সব ফিল্টার মুছুন"
+
+msgid "Deleting the %(object_name)s '%(escaped_object)s' would require deleting the following protected related objects:"
+msgstr "%(object_name)s '%(escaped_object)s' মুছতে হলে নিচের সুরক্ষিত সম্পর্কিত তথ্যও মুছতে হবে:"
+
+msgid "Objects"
+msgstr "তথ্যসমূহ"
+
+msgid "Deleting the selected %(objects_name)s would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "বাছাই করা %(objects_name)s মুছলে সম্পর্কিত তথ্যও মুছে যাবে, কিন্তু নিচের ধরনের তথ্য মোছার অনুমতি আপনার account-এর নেই:"
+
+msgid "Deleting the selected %(objects_name)s would require deleting the following protected related objects:"
+msgstr "বাছাই করা %(objects_name)s মুছতে হলে নিচের সুরক্ষিত সম্পর্কিত তথ্যও মুছতে হবে:"
+
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "আপনি কি নিশ্চিত যে বাছাই করা %(objects_name)s মুছে ফেলতে চান? নিচের সব তথ্য ও তাদের সম্পর্কিত সবকিছু মুছে যাবে:"
+
+msgid "Recent actions"
+msgstr "সাম্প্রতিক কাজ"
+
+msgid "You are authenticated as %(username)s, but are not authorized to access this page. Would you like to login to a different account?"
+msgstr "আপনি %(username)s হিসেবে login করেছেন, কিন্তু এই পাতা দেখার অনুমতি নেই। অন্য account দিয়ে login করবেন?"
+
+msgid "Toggle navigation"
+msgstr "মেনু খুলুন/বন্ধ করুন"
+
+msgid "Start typing to filter…"
+msgstr "খুঁজতে লিখুন…"
+
+msgid "Filter navigation items"
+msgstr "মেনু থেকে খুঁজুন"
+
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "এন্ট্রি"
+msgstr[1] "এন্ট্রি"
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "এই তথ্যের কোনো পরিবর্তনের ইতিহাস নেই। সম্ভবত এটি এই admin থেকে যোগ করা হয়নি।"
+
+msgid "Popup closing…"
+msgstr "পপআপ বন্ধ হচ্ছে…"
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)sটি ফলাফল"
+msgstr[1] "%(counter)sটি ফলাফল"
+
+msgid "View selected %(model)s"
+msgstr "বাছাই করা %(model)s দেখুন"
+
+msgid "Add link"
+msgstr "যোগ করার লিংক"
+
+msgid "Added:"
+msgstr "যোগ হয়েছে:"
+
+msgid "Changed:"
+msgstr "পরিবর্তন হয়েছে:"
+
+msgid "Deleted:"
+msgstr "মুছে ফেলা হয়েছে:"
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "ব্যবহারকারী তৈরির পর আরও তথ্য সম্পাদনা করতে পারবেন।"
+
+msgid "Breadcrumbs"
+msgstr "পাতার পথ"
+
+msgid "Change or view list link"
+msgstr "তালিকা দেখা বা পরিবর্তনের লিংক"
+
+msgid "Disable password-based authentication"
+msgstr "পাসওয়ার্ড দিয়ে login বন্ধ করুন"
+
+msgid "Enable password-based authentication"
+msgstr "পাসওয়ার্ড দিয়ে login চালু করুন"
+
+msgid "Error:"
+msgstr "সমস্যা:"
+
+msgid "Forgotten your login credentials?"
+msgstr "login তথ্য ভুলে গেছেন?"
+
+msgid "Hide counts"
+msgstr "সংখ্যা লুকান"
+
+msgid "Show counts"
+msgstr "সংখ্যা দেখান"
+
+msgid "In case you’ve forgotten, you are:"
+msgstr "ভুলে গিয়ে থাকলে, আপনি:"
+
+msgid "Model name"
+msgstr "মডেলের নাম"
+
+msgid "Select all objects on this page for an action"
+msgstr "কাজের জন্য এই পাতার সব তথ্য বাছাই করুন"
+
+msgid "Select this object for an action - {}"
+msgstr "কাজের জন্য এটি বাছাই করুন - {}"
+
+msgid "Set password"
+msgstr "পাসওয়ার্ড সেট করুন"
+
+msgid "Sidebar"
+msgstr "পাশের মেনু"
+
+msgid "Skip to main content"
+msgstr "মূল অংশে যান"
+
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "এতে এই ব্যবহারকারীর জন্য পাসওয়ার্ড দিয়ে login <strong>চালু</strong> হবে।"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "থিম বদলান (এখন: স্বয়ংক্রিয়)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "থিম বদলান (এখন: ডার্ক)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "থিম বদলান (এখন: লাইট)"
+
+# --- contrib/auth/django.po
+msgid "%(name)s object with primary key %(key)r does not exist."
+msgstr "প্রাইমারি কী %(key)r-এর কোনো %(name)s নেই।"
+
+msgid "Authentication and Authorization"
+msgstr "লগইন ও অনুমতি"
+
+msgid "Enter the same password as before, for verification."
+msgstr "যাচাইয়ের জন্য একই পাসওয়ার্ড আবার দিন।"
+
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "সঠিক %(username)s ও পাসওয়ার্ড দিন। খেয়াল রাখুন, বড়-ছোট হাতের অক্ষর আলাদা ধরা হতে পারে।"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid "variety"
+msgstr "ধরন"
+
+msgid "version"
+msgstr "সংস্করণ"
+
+msgid "memory cost"
+msgstr "মেমরি খরচ"
+
+msgid "time cost"
+msgstr "সময় খরচ"
+
+msgid "parallelism"
+msgstr "সমান্তরালতা"
+
+msgid "work factor"
+msgstr "কাজের মাত্রা"
+
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "এই ব্যবহারকারী যেসব গ্রুপে আছেন। প্রতিটি গ্রুপের সব অনুমতি তিনি পাবেন।"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "আবশ্যক। ১৫০ অক্ষর বা কম। শুধু অক্ষর, সংখ্যা ও @/./+/-/_।"
+
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "পাসওয়ার্ডে অন্তত %(min_length)d অক্ষর থাকতে হবে।"
+msgstr[1] "পাসওয়ার্ডে অন্তত %(min_length)d অক্ষর থাকতে হবে।"
+
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "পাসওয়ার্ডটি %(verbose_name)s-এর সাথে খুব মিলে যায়।"
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "পাসওয়ার্ড আপনার অন্য ব্যক্তিগত তথ্যের সাথে বেশি মিলতে পারবে না।"
+
+msgid "This password is too common."
+msgstr "পাসওয়ার্ডটি খুব সাধারণ।"
+
+msgid "Your password can’t be a commonly used password."
+msgstr "বহুল ব্যবহৃত পাসওয়ার্ড দেওয়া যাবে না।"
+
+msgid "This password is entirely numeric."
+msgstr "পাসওয়ার্ডটি শুধু সংখ্যা দিয়ে তৈরি।"
+
+msgid "Your password can’t be entirely numeric."
+msgstr "পাসওয়ার্ড শুধু সংখ্যা দিয়ে হতে পারবে না।"
+
+msgid "Password reset on %(site_name)s"
+msgstr "%(site_name)s-এ পাসওয়ার্ড রিসেট"
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "সঠিক username দিন। শুধু অক্ষর, সংখ্যা ও @/./+/-/_ ব্যবহার করা যাবে।"
+
+msgid "Password reset sent"
+msgstr "পাসওয়ার্ড রিসেটের লিংক পাঠানো হয়েছে"
+
+msgid "Conflicting form data submitted. Please try again."
+msgstr "ফরমের তথ্যে গরমিল হয়েছে। আবার চেষ্টা করুন।"
+
+msgid "Disabled"
+msgstr "বন্ধ"
+
+msgid "Enabled"
+msgstr "চালু"
+
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "পাসওয়ার্ড সেট করে এই ব্যবহারকারীর জন্য পাসওয়ার্ড দিয়ে login চালু করুন।"
+
+msgid "Enter a valid username. This value may contain only unaccented lowercase a-z and uppercase A-Z letters, numbers, and @/./+/-/_ characters."
+msgstr "সঠিক username দিন। শুধু ইংরেজি a-z, A-Z অক্ষর, সংখ্যা ও @/./+/-/_ ব্যবহার করা যাবে।"
+
+msgid "Password-based authentication"
+msgstr "পাসওয়ার্ড দিয়ে login"
+
+msgid "Password-based authentication was disabled."
+msgstr "পাসওয়ার্ড দিয়ে login বন্ধ করা হয়েছে।"
+
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "পাসওয়ার্ড সরাসরি রাখা হয় না, তাই ব্যবহারকারীর পাসওয়ার্ড দেখা যায় না।"
+
+msgid "Reset password"
+msgstr "পাসওয়ার্ড রিসেট করুন"
+
+msgid "Set password: %s"
+msgstr "পাসওয়ার্ড সেট করুন: %s"
+
+msgid "The two password fields didn’t match."
+msgstr "দুটি পাসওয়ার্ড মেলেনি।"
+
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "পাসওয়ার্ডটি খুব ছোট। অন্তত %d অক্ষর হতে হবে।"
+msgstr[1] "পাসওয়ার্ডটি খুব ছোট। অন্তত %d অক্ষর হতে হবে।"
+
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "ব্যবহারকারী পাসওয়ার্ড দিয়ে login করতে পারবেন কি না। বন্ধ থাকলেও অন্য উপায়ে (যেমন Single Sign-On বা LDAP) login করতে পারেন।"
+
+msgid "block size"
+msgstr "ব্লকের আকার"
+
+# --- contrib/contenttypes/django.po
+msgid "Content type %(ct_id)s object %(obj_id)s doesn’t exist"
+msgstr "কনটেন্ট টাইপ %(ct_id)s-এর %(obj_id)s তথ্যটি নেই"
+
+msgid "%(ct_name)s objects don’t have a get_absolute_url() method"
+msgstr "%(ct_name)s-এর get_absolute_url() মেথড নেই"
+
+# --- conf/django.po
+msgid "That page number is not an integer"
+msgstr "পাতার নম্বরটি পূর্ণসংখ্যা নয়"
+
+msgid "That page number is less than 1"
+msgstr "পাতার নম্বর ১-এর কম"
+
+msgid "That page contains no results"
+msgstr "এই পাতায় কোনো ফলাফল নেই"
+
+msgid "Enter a valid integer."
+msgstr "সঠিক পূর্ণসংখ্যা দিন।"
+
+msgid "Ensure this value has at least %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at least %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "অন্তত %(limit_value)d অক্ষর দিন (এখন আছে %(show_value)d)।"
+msgstr[1] "অন্তত %(limit_value)d অক্ষর দিন (এখন আছে %(show_value)d)।"
+
+msgid "Ensure this value has at most %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at most %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "সর্বোচ্চ %(limit_value)d অক্ষর দেওয়া যাবে (এখন আছে %(show_value)d)।"
+msgstr[1] "সর্বোচ্চ %(limit_value)d অক্ষর দেওয়া যাবে (এখন আছে %(show_value)d)।"
+
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] "মোট %(max)sটির বেশি অঙ্ক দেওয়া যাবে না।"
+msgstr[1] "মোট %(max)sটির বেশি অঙ্ক দেওয়া যাবে না।"
+
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] "দশমিকের পরে %(max)sটির বেশি অঙ্ক দেওয়া যাবে না।"
+msgstr[1] "দশমিকের পরে %(max)sটির বেশি অঙ্ক দেওয়া যাবে না।"
+
+msgid "Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural "Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] "দশমিকের আগে %(max)sটির বেশি অঙ্ক দেওয়া যাবে না।"
+msgstr[1] "দশমিকের আগে %(max)sটির বেশি অঙ্ক দেওয়া যাবে না।"
+
+msgid "File extension “%(extension)s” is not allowed. Allowed extensions are: %(allowed_extensions)s."
+msgstr "“%(extension)s” ধরনের ফাইল চলবে না। চলবে: %(allowed_extensions)s।"
+
+msgid "Null characters are not allowed."
+msgstr "ফাঁকা (null) অক্ষর দেওয়া যাবে না।"
+
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr "এই %(field_labels)s দিয়ে %(model_name)s আগেই আছে।"
+
+msgid "Value %(value)r is not a valid choice."
+msgstr "%(value)r সঠিক বিকল্প নয়।"
+
+msgid "“%(value)s” value must be either True or False."
+msgstr "“%(value)s” হয় হ্যাঁ নয়তো না হতে হবে।"
+
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr "“%(value)s” হ্যাঁ, না অথবা ফাঁকা হতে হবে।"
+
+msgid "“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD format."
+msgstr "“%(value)s” তারিখের ধরন ভুল। YYYY-MM-DD আকারে দিন।"
+
+msgid "“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid date."
+msgstr "“%(value)s” আকার ঠিক আছে (YYYY-MM-DD), কিন্তু এমন তারিখ হয় না।"
+
+msgid "“%(value)s” value must be a decimal number."
+msgstr "“%(value)s” একটি দশমিক সংখ্যা হতে হবে।"
+
+msgid "“%(value)s” value must be a float."
+msgstr "“%(value)s” একটি দশমিক সংখ্যা হতে হবে।"
+
+msgid "“%(value)s” value must be an integer."
+msgstr "“%(value)s” একটি পূর্ণসংখ্যা হতে হবে।"
+
+msgid "“%(value)s” value must be either None, True or False."
+msgstr "“%(value)s” ফাঁকা, হ্যাঁ অথবা না হতে হবে।"
+
+msgid "“%(value)s” is not a valid UUID."
+msgstr "“%(value)s” সঠিক UUID নয়।"
+
+msgid "Duration"
+msgstr "সময়কাল"
+
+msgid "Universally unique identifier"
+msgstr "UUID"
+
+msgid "Enter a valid duration."
+msgstr "সঠিক সময়কাল দিন।"
+
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural "Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] "ফাইলের নাম সর্বোচ্চ %(max)d অক্ষরের হতে পারে (এখন আছে %(length)d)।"
+msgstr[1] "ফাইলের নাম সর্বোচ্চ %(max)d অক্ষরের হতে পারে (এখন আছে %(length)d)।"
+
+msgid "Enter a complete value."
+msgstr "পুরো মান দিন।"
+
+msgid "Enter a valid UUID."
+msgstr "সঠিক UUID দিন।"
+
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr "(লুকানো ঘর %(name)s) %(error)s"
+
+msgid "Please correct the duplicate data for %(field)s."
+msgstr "%(field)s-এর দুবার দেওয়া তথ্য ঠিক করুন।"
+
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr "%(field)s-এর দুবার দেওয়া তথ্য ঠিক করুন, এটি একটাই হতে হবে।"
+
+msgid "Please correct the duplicate values below."
+msgstr "নিচের দুবার দেওয়া মানগুলো ঠিক করুন।"
+
+msgid "“%(pk)s” is not a valid value."
+msgstr "“%(pk)s” সঠিক মান নয়।"
+
+msgid "Forbidden"
+msgstr "অনুমতি নেই"
+
+msgid "CSRF verification failed. Request aborted."
+msgstr "নিরাপত্তা যাচাই (CSRF) ব্যর্থ হয়েছে, অনুরোধ বাতিল।"
+
+msgid "Date out of range"
+msgstr "তারিখ সীমার বাইরে"
+
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr "%(field)s %(value)r-এর %(model)s সঠিক বিকল্প নয়।"
+
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d দিন"
+msgstr[1] "%(num)d দিন"
+
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d ঘণ্টা"
+msgstr[1] "%(num)d ঘণ্টা"
+
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d মিনিট"
+msgstr[1] "%(num)d মিনিট"
+
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)d মাস"
+msgstr[1] "%(num)d মাস"
+
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d সপ্তাহ"
+msgstr[1] "%(num)d সপ্তাহ"
+
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d বছর"
+msgstr[1] "%(num)d বছর"
+
+msgid "A JSON object"
+msgstr "একটি JSON অবজেক্ট"
+
+msgid "Constraint “%(name)s” is violated."
+msgstr "“%(name)s” শর্ত মানা হয়নি।"
+
+msgid "Ensure this value is a multiple of step size %(limit_value)s, starting from %(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr "মানটি %(offset)s থেকে শুরু করে %(limit_value)s-এর গুণিতক হতে হবে, যেমন %(offset)s, %(valid_value1)s, %(valid_value2)s ইত্যাদি।"
+
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr "মানটি %(limit_value)s-এর গুণিতক হতে হবে।"
+
+msgid "Enter a valid %(protocol)s address."
+msgstr "সঠিক %(protocol)s ঠিকানা দিন।"
+
+msgid "Enter a valid JSON."
+msgstr "সঠিক JSON দিন।"
+
+msgid "Enter a valid domain name."
+msgstr "সঠিক ডোমেইন নাম দিন।"
+
+msgid "ManagementForm data is missing or has been tampered with. Missing fields: %(field_names)s. You may need to file a bug report if the issue persists."
+msgstr "ManagementForm-এর তথ্য নেই বা বদলে গেছে। যে ঘরগুলো নেই: %(field_names)s। সমস্যা থেকে গেলে bug report করুন।"
+
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] "অন্তত %(num)dটি ফরম জমা দিন।"
+msgstr[1] "অন্তত %(num)dটি ফরম জমা দিন।"
+
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] "সর্বোচ্চ %(num)dটি ফরম জমা দিন।"
+msgstr[1] "সর্বোচ্চ %(num)dটি ফরম জমা দিন।"
+
+msgid "Positive big integer"
+msgstr "বড় ধনাত্মক পূর্ণসংখ্যা"
+
+msgid "String (unlimited)"
+msgstr "লেখা (সীমাহীন)"
+
+msgid "Value must be valid JSON."
+msgstr "মানটি সঠিক JSON হতে হবে।"

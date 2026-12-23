@@ -1,0 +1,42 @@
+# Render blueprint for the BasaDekho backend (New > Blueprint, pick this repo).
+# Values marked sync: false are asked for once in Render's dashboard.
+services:
+  - type: web
+    name: basadekho-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: >-
+      cd backend &&
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --noinput &&
+      python manage.py migrate --noinput &&
+      python manage.py seed_areas &&
+      python manage.py ensure_admin
+    startCommand: cd backend && daphne -b 0.0.0.0 -p $PORT --proxy-headers config.asgi:application
+    envVars:
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      # A Fernet key (command in backend/.env.example). Keep a copy: without it saved NID numbers can't be read.
+      - key: FIELD_ENCRYPTION_KEY
+        sync: false
+      # Neon: the pooled connection string, postgresql://...-pooler.../neondb?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # Cloudinary: API environment variable, cloudinary://key:secret@cloud_name
+      - key: CLOUDINARY_URL
+        sync: false
+      # The Vercel site, e.g. https://basadekho.vercel.app (several: comma separated)
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      # The first admin, created on the first deploy only.
+      - key: ADMIN_PHONE
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
