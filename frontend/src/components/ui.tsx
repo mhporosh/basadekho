@@ -67,7 +67,7 @@ export function Textarea({ className, ...rest }: TextareaHTMLAttributes<HTMLText
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cx(fullWidth(className), inputBase, "pr-8", className)} {...rest}>
+    <select className={cx(fullWidth(className), inputBase, "select", className)} {...rest}>
       {children}
     </select>
   );
@@ -84,7 +84,7 @@ export function ChoiceSelect({
   const values = only ?? CHOICES[group];
   return (
     <Select {...rest}>
-      {empty !== undefined && <option value="">{empty}</option>}
+      {empty !== undefined && <option value="" className="hint">{empty}</option>}
       {values.map((v) => (
         <option key={v} value={v}>
           {t(`choices.${group}.${v}`)}

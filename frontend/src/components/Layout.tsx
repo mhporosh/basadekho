@@ -8,6 +8,7 @@ import { useAuth } from "../lib/auth";
 import { ago } from "../lib/format";
 import { notificationLink, notificationText } from "../lib/notifications";
 import type { Conversation, Notification, Paginated } from "../lib/types";
+import { BackButton } from "./BackButton";
 import { Logo } from "./Logo";
 import { WakingNote } from "./Waking";
 
@@ -193,6 +194,8 @@ export function Layout() {
         )}
       </header>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+        {/* Chat fills the screen, so its back buttons sit in its own headers. */}
+        {here.pathname !== "/" && !here.pathname.startsWith("/chat") && <BackButton className="mb-4" />}
         <Outlet />
       </main>
       <footer className="border-t border-sand bg-sand-light/50 py-6 text-center text-sm text-wood-soft">

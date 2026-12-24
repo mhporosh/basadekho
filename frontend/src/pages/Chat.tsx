@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 
+import { BackButton } from "../components/BackButton";
 import { Badge, Button, Empty, Loading, Spinner } from "../components/ui";
 import { api, errorText } from "../lib/api";
 import { useMe } from "../lib/auth";
@@ -19,13 +20,17 @@ export function ChatPage() {
   return (
     <div className="grid h-[calc(100vh-11rem)] min-h-[480px] overflow-hidden rounded-2xl border border-sand bg-white/70 md:grid-cols-[320px_1fr]">
       <aside className={`overflow-y-auto border-r border-sand ${id ? "hidden md:block" : ""}`}>
-        <h1 className="border-b border-sand px-4 py-3 text-lg font-bold">{t("nav.chat")}</h1>
+        <div className="flex items-center gap-3 border-b border-sand px-4 py-3">
+          <BackButton iconOnly />
+          <h1 className="text-lg font-bold">{t("nav.chat")}</h1>
+        </div>
         {convs.isLoading && <Loading />}
         {convs.data?.length === 0 && <p className="p-6 text-center text-wood-soft">{t("chat.none")}</p>}
         {convs.data?.map((c) => (
           <Link
             key={c.id}
             to={`/chat/${c.id}`}
+            replace={!!id} // switching between chats must not pile up steps for the back button
             className={`flex gap-3 border-b border-sand/60 px-4 py-3 hover:bg-sand-light ${c.id === Number(id) ? "bg-sand-light" : ""}`}
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-door font-bold text-white">{c.other_party.full_name.slice(0, 1)}</span>
@@ -123,7 +128,7 @@ function Thread({ conv }: { conv: Conversation }) {
   return (
     <>
       <header className="flex items-center gap-3 border-b border-sand px-4 py-3">
-        <Link to="/chat" className="text-xl md:hidden" aria-label="back">←</Link>
+        <BackButton iconOnly className="md:hidden" />
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{conv.other_party.full_name}</p>
           <Link to={`/listings/${conv.listing}`} className="block truncate text-sm text-door hover:underline">{conv.listing_title}</Link>

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { ListingCard } from "../../components/ListingCard";
-import { Alert, Button, Card, ChoiceSelect, Empty, Field, Input, Loading, PageTitle, Textarea, useToast } from "../../components/ui";
+import { Alert, Button, Card, ChoiceSelect, Empty, Field, Input, Loading, PageTitle, Select, Textarea, useToast } from "../../components/ui";
 import { api, errorText, fieldErrors } from "../../lib/api";
 import { today } from "../../lib/format";
 import type { Flat, ListingDetail, ListingImage, Listing, Paginated } from "../../lib/types";
@@ -91,19 +91,18 @@ export function ListingEditorPage() {
         {save.error && <Alert>{errorText(save.error)}</Alert>}
         {rented && <Alert kind="info">{t("editor.rented_note")}</Alert>}
         <Field label={t("editor.flat")} error={errs.flat}>
-          <select
-            className="w-full rounded-lg border border-sand bg-white px-3 py-2"
+          <Select
             value={d.flat}
             disabled={!!id}
             onChange={(e) => setD({ ...d, flat: Number(e.target.value) })}
           >
-            <option value="">{t("editor.choose_flat")}</option>
+            <option value="" className="hint">{t("editor.choose_flat")}</option>
             {(id ? flats.data : free)?.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.building_name} - {f.flat_no}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label={t("editor.title")} error={errs.title}>
           <Input value={d.title} onChange={(e) => setD({ ...d, title: e.target.value })} placeholder={t("editor.title_ph")} maxLength={200} />

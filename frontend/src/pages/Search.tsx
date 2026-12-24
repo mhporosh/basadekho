@@ -58,7 +58,7 @@ export function SearchPage() {
             />
             <ChoiceSelect group="tenant_type" empty={t("search.any_tenant")} value={filters.tenant_type} onChange={(e) => set("tenant_type", e.target.value)} className="md:w-48" />
             <Select value={filters.bedrooms} onChange={(e) => set("bedrooms", e.target.value)} className="md:w-40">
-              <option value="">{t("search.bedrooms")}</option>
+              <option value="" className="hint">{t("search.bedrooms")}</option>
               {[1, 2, 3, 4].map((n) => (
                 <option key={n} value={n}>
                   {t("search.beds_plus", { n: num(n) })}

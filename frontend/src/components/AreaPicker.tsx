@@ -82,7 +82,7 @@ function Level({
       }}
       aria-label={label}
     >
-      <option value="">{label}</option>
+      <option value="" className="hint">{label}</option>
       {data?.map((a) => (
         <option key={a.id} value={a.id}>
           {name(a)}
