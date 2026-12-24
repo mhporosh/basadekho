@@ -6,7 +6,7 @@ import { Layout } from "./components/Layout";
 import { Empty, Loading } from "./components/ui";
 import { AdminDoor } from "./components/Waking";
 import { useAuth } from "./lib/auth";
-import { LoginPage, RegisterPage } from "./pages/Auth";
+import { ForgotPasswordPage, LoginPage, RegisterPage } from "./pages/Auth";
 import { BillsPage } from "./pages/Bills";
 import { ChatPage } from "./pages/Chat";
 import { ListingEditorPage, MyListingsPage } from "./pages/landlord/Listings";
@@ -56,6 +56,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
         {/* Landing page: anyone can search and read posts without logging in. */}
         <Route index element={<SearchPage />} />
         <Route path="listings/:id" element={<ListingDetailPage />} />

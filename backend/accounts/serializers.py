@@ -1,4 +1,5 @@
 from django.contrib.auth import password_validation
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
@@ -83,6 +84,25 @@ class PasswordChangeSerializer(serializers.Serializer):
     def validate_new_password(self, value):
         password_validation.validate_password(value, self.context["request"].user)
         return value
+
+
+class PasswordResetSerializer(serializers.Serializer):
+    phone = serializers.CharField()
+    new_password = serializers.CharField(min_length=8)
+
+    def validate_phone(self, value):
+        # Staff can open /admin and everyone's data, so their password is never reset from here.
+        self.user = User.objects.filter(phone=normalize_phone(value), is_active=True, is_staff=False, is_superuser=False).first()
+        if not self.user:
+            raise serializers.ValidationError("এই নম্বরে কোনো account পাওয়া যায়নি।")
+        return value
+
+    def validate(self, attrs):
+        try:
+            password_validation.validate_password(attrs["new_password"], self.user)
+        except DjangoValidationError as e:
+            raise serializers.ValidationError({"new_password": e.messages})
+        return attrs
 
 
 class OtpVerifySerializer(serializers.Serializer):

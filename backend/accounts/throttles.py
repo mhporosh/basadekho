@@ -18,3 +18,7 @@ class PhoneRateThrottle(SimpleRateThrottle):
         if not phone:
             return None
         return self.cache_format % {"scope": self.scope, "ident": phone}
+
+
+class ResetPhoneThrottle(PhoneRateThrottle):
+    scope = "reset_phone"

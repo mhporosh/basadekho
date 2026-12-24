@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
@@ -99,6 +99,37 @@ function Bell() {
   );
 }
 
+/** Phone menu: slides in from the right over half the page; the other half is blurred (styles: .drawer in index.css). */
+function SideMenu({ open, onClose, children }: { open: boolean; onClose(): void; children: ReactNode }) {
+  const { t } = useTranslation();
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  useEffect(() => {
+    // Wide screens have the links in the header, so a turned tablet must not stay behind an open menu.
+    const wide = window.matchMedia("(min-width: 64rem)");
+    wide.addEventListener("change", onClose);
+    return () => wide.removeEventListener("change", onClose);
+  }, [onClose]);
+  return (
+    // Any click closes it: a link, logout, the cross, or the blurred half (which is the dialog's backdrop).
+    <dialog ref={ref} onClose={onClose} onClick={onClose} aria-label={t("nav.menu")} className="drawer bg-wood text-cream">
+      <div className="flex justify-end p-2.5">
+        <button className="rounded-lg p-2 hover:bg-white/10" aria-label={t("nav.close_menu")}>
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <nav className="flex flex-col gap-1 px-3 pb-6">{children}</nav>
+    </dialog>
+  );
+}
+
 export function Layout() {
   const { t } = useTranslation();
   // Logged-out visitors get the same layout with only search and login links.
@@ -106,6 +137,7 @@ export function Layout() {
   const here = useLocation();
   const unreadChats = useUnreadChats(!!me);
   const [menu, setMenu] = useState(false);
+  const closeMenu = useCallback(() => setMenu(false), []);
 
   const links: { to: string; label: string; show: boolean; badge?: number }[] = [
     { to: "/", label: t("nav.search"), show: true },
@@ -117,10 +149,10 @@ export function Layout() {
     { to: "/tenancies", label: t("nav.tenancies"), show: !!me },
     { to: "/bills", label: t("nav.bills"), show: !!me },
   ];
-  // On the login/register pages, keep the page the visitor came from; elsewhere, come back here.
+  // On the login, register and forgotten-password pages, keep the page the visitor came from; elsewhere, come back here.
   const onLogin = here.pathname === "/login";
   const onRegister = here.pathname === "/register";
-  const back = onLogin || onRegister ? (here.state ?? { from: "/" }) : { from: here.pathname + here.search };
+  const back = onLogin || onRegister || here.pathname === "/forgot-password" ? (here.state ?? { from: "/" }) : { from: here.pathname + here.search };
   const navCls = ({ isActive }: { isActive: boolean }) =>
     `flex items-center whitespace-nowrap rounded-lg px-3 py-2 font-medium ${isActive ? "bg-white/15 text-white" : "text-cream/85 hover:bg-white/10 hover:text-white"}`;
 
@@ -150,7 +182,7 @@ export function Layout() {
                 )}
                 <span className="hidden max-w-32 truncate md:inline">{me.full_name}</span>
               </Link>
-              <button onClick={() => setMenu((m) => !m)} className="rounded-lg p-2 text-cream hover:bg-white/10 lg:hidden" aria-label="menu">
+              <button onClick={() => setMenu(true)} className="rounded-lg p-2 text-cream hover:bg-white/10 lg:hidden" aria-label={t("nav.menu")} aria-expanded={menu}>
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
@@ -179,20 +211,20 @@ export function Layout() {
             )
           )}
         </div>
-        {menu && me && (
-          <nav className="grid grid-cols-2 gap-1 border-t border-white/10 px-4 py-3 lg:hidden" onClick={() => setMenu(false)}>
-            {links.filter((l) => l.show).map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navCls}>
-                {l.label}
-                <Dot n={l.badge ?? 0} />
-              </NavLink>
-            ))}
-            <button onClick={logout} className="rounded-lg px-3 py-2 text-left text-cream/85 hover:bg-white/10">
-              {t("nav.logout")}
-            </button>
-          </nav>
-        )}
       </header>
+      {me && (
+        <SideMenu open={menu} onClose={closeMenu}>
+          {links.filter((l) => l.show).map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navCls}>
+              {l.label}
+              <Dot n={l.badge ?? 0} />
+            </NavLink>
+          ))}
+          <button onClick={logout} className="mt-2 border-t border-white/10 px-3 pb-2 pt-4 text-left font-medium text-cream/85 hover:text-white">
+            {t("nav.logout")}
+          </button>
+        </SideMenu>
+      )}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
         {/* Chat fills the screen, so its back buttons sit in its own headers. */}
         {here.pathname !== "/" && !here.pathname.startsWith("/chat") && <BackButton className="mb-4" />}

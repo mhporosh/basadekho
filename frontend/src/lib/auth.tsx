@@ -11,6 +11,7 @@ type AuthCtx = {
   user: User | null;
   loading: boolean;
   login(phone: string, password: string): Promise<User>;
+  /** Creates the account only; the new user then logs in. */
   register(data: RegisterInput): Promise<User>;
   logout(): void;
   setUser(u: User): void;
@@ -51,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       loading,
       login: (phone, password) => api<AuthResponse>("/auth/login/", { body: { phone, password } }).then(accept),
-      register: (data) => api<AuthResponse>("/auth/register/", { body: data }).then(accept),
+      register: (data) => api<AuthResponse>("/auth/register/", { body: data }).then((r) => r.user),
       logout,
       setUser,
     }),

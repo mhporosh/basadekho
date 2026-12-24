@@ -197,7 +197,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 20,
     "EXCEPTION_HANDLER": "core.exceptions.api_exception_handler",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"otp": "5/hour", "login": "300/hour", "login_phone": "10/hour"},
+    "DEFAULT_THROTTLE_RATES": {"otp": "5/hour", "login": "300/hour", "login_phone": "10/hour", "reset": "20/hour", "reset_phone": "5/hour"},
 }
 
 SIMPLE_JWT = {
@@ -245,6 +245,9 @@ BILL_REMINDER_DAYS_BEFORE = int(os.environ.get("BILL_REMINDER_DAYS_BEFORE", "3")
 # gateway into accounts.otp.send_sms for production.
 OTP_TTL_SECONDS = 300
 OTP_DEBUG_ECHO = env_bool("OTP_DEBUG_ECHO", DEBUG)
+# Forgotten passwords are reset by phone number alone until SMS codes work. Anyone who
+# knows a number can then take over its account, so set this to false once OTP is live.
+PASSWORD_RESET_WITHOUT_OTP = env_bool("PASSWORD_RESET_WITHOUT_OTP", True)
 
 LOGGING = {
     "version": 1,

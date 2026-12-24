@@ -14,7 +14,9 @@
     "bills": "বিল",
     "notifications": "Notification",
     "profile": "Profile",
-    "logout": "Logout"
+    "logout": "Logout",
+    "menu": "মেনু",
+    "close_menu": "মেনু বন্ধ করুন"
   },
   "roles": {
     "landlord": "বাড়িওয়ালা",
@@ -59,7 +61,13 @@
     "full_name": "পুরো নাম",
     "i_am": "আমি একজন",
     "no_account": "Account নেই?",
-    "have_account": "আগেই account আছে?"
+    "have_account": "আগেই account আছে?",
+    "registered": "Account তৈরি হয়েছে! এবার login করুন।",
+    "forgot": "পাসওয়ার্ড ভুলে গেছেন?",
+    "reset_title": "নতুন পাসওয়ার্ড দিন",
+    "reset_sub": "আপনার account এর ফোন নম্বর আর নতুন পাসওয়ার্ড লিখুন।",
+    "reset_done": "পাসওয়ার্ড বদলানো হয়েছে, এবার login করুন।",
+    "remembered": "পাসওয়ার্ড মনে পড়েছে?"
   },
   "search": {
     "hero": "আপনার পছন্দের বাসা খুঁজুন",

@@ -1,10 +1,11 @@
+import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import { LogoSlogan } from "../components/Logo";
-import { Alert, Button, Card, Check, Field, Input, PasswordInput } from "../components/ui";
-import { errorText, fieldErrors } from "../lib/api";
+import { Alert, Button, Card, Check, Field, Input, PasswordInput, useToast } from "../components/ui";
+import { api, errorText, fieldErrors } from "../lib/api";
 import { useAuth } from "../lib/auth";
 
 /** Login / register card, shown inside the normal page layout (header with বাসা খুঁজুন). */
@@ -23,8 +24,10 @@ export function LoginPage() {
   const { t } = useTranslation();
   const { user, login } = useAuth();
   const nav = useNavigate();
-  const from = (useLocation().state as { from?: string } | null)?.from ?? "/";
-  const [phone, setPhone] = useState("");
+  // `phone` comes along from the register and forgotten-password pages.
+  const state = useLocation().state as { from?: string; phone?: string } | null;
+  const from = state?.from ?? "/";
+  const [phone, setPhone] = useState(state?.phone ?? "");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -57,6 +60,11 @@ export function LoginPage() {
         <Field label={t("auth.password")}>
           <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
         </Field>
+        <div className="text-right">
+          <Link to="/forgot-password" state={{ from, phone }} className="text-sm font-medium text-door hover:underline">
+            {t("auth.forgot")}
+          </Link>
+        </div>
         <Button className="w-full" loading={busy}>
           {t("auth.login")}
         </Button>
@@ -75,6 +83,7 @@ export function RegisterPage() {
   const { t } = useTranslation();
   const { user, register } = useAuth();
   const nav = useNavigate();
+  const toast = useToast();
   const loc = useLocation();
   const from = (loc.state as { from?: string } | null)?.from;
   const [f, setF] = useState({ phone: "", full_name: "", password: "", is_landlord: false, is_tenant: true });
@@ -91,7 +100,8 @@ export function RegisterPage() {
     setErrs({});
     try {
       const u = await register(f);
-      nav(from ?? (u.is_landlord && !u.is_tenant ? "/landlord/properties" : "/"), { replace: true });
+      toast(t("auth.registered"));
+      nav("/login", { replace: true, state: { phone: u.phone, from: from ?? (u.is_landlord && !u.is_tenant ? "/landlord/properties" : "/") } });
     } catch (ex) {
       const fe = fieldErrors(ex);
       setErrs(fe);
@@ -130,6 +140,55 @@ export function RegisterPage() {
       <p className="mt-6 text-center text-wood-soft">
         {t("auth.have_account")}{" "}
         <Link to="/login" state={{ from }} className="font-semibold text-door hover:underline">
+          {t("auth.login")}
+        </Link>
+      </p>
+    </Shell>
+  );
+}
+
+/** Until SMS codes work, the phone number alone is enough to set a new password (see PasswordResetView). */
+export function ForgotPasswordPage() {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const nav = useNavigate();
+  const toast = useToast();
+  const state = useLocation().state as { from?: string; phone?: string } | null;
+  const [f, setF] = useState({ phone: state?.phone ?? "", new_password: "" });
+  const m = useMutation({
+    mutationFn: () => api("/auth/password/reset/", { body: f }),
+    onSuccess: () => {
+      toast(t("auth.reset_done"));
+      nav("/login", { replace: true, state: { from: state?.from, phone: f.phone } });
+    },
+  });
+  if (user) return <Navigate to="/profile/edit" replace />;
+  const errs = fieldErrors(m.error);
+  return (
+    <Shell>
+      <h1 className="mb-1 text-2xl font-bold">{t("auth.reset_title")}</h1>
+      <p className="mb-6 text-wood-soft">{t("auth.reset_sub")}</p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          m.mutate();
+        }}
+        className="space-y-4"
+      >
+        {m.error && !errs.phone && !errs.new_password && <Alert>{errorText(m.error)}</Alert>}
+        <Field label={t("auth.phone")} error={errs.phone}>
+          <Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" required />
+        </Field>
+        <Field label={t("profile.new_password")} error={errs.new_password} hint={t("auth.password_hint")}>
+          <PasswordInput value={f.new_password} onChange={(e) => setF({ ...f, new_password: e.target.value })} autoComplete="new-password" minLength={8} required />
+        </Field>
+        <Button className="w-full" loading={m.isPending}>
+          {t("profile.change_password")}
+        </Button>
+      </form>
+      <p className="mt-6 text-center text-wood-soft">
+        {t("auth.remembered")}{" "}
+        <Link to="/login" state={{ from: state?.from, phone: f.phone }} replace className="font-semibold text-door hover:underline">
           {t("auth.login")}
         </Link>
       </p>

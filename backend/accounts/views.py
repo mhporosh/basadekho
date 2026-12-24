@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.cache import cache
 from django.utils import timezone
 from rest_framework import generics, permissions, status
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
@@ -9,11 +10,12 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 from . import otp
-from .throttles import PhoneRateThrottle
+from .throttles import PhoneRateThrottle, ResetPhoneThrottle
 from .serializers import (
     MeSerializer,
     OtpVerifySerializer,
     PasswordChangeSerializer,
+    PasswordResetSerializer,
     PhoneTokenSerializer,
     RegisterSerializer,
 )
@@ -59,6 +61,30 @@ class PasswordChangeView(APIView):
         s.is_valid(raise_exception=True)
         request.user.set_password(s.validated_data["new_password"])
         request.user.save(update_fields=["password"])
+        return Response({"detail": "পাসওয়ার্ড বদলানো হয়েছে।"})
+
+
+class PasswordResetView(APIView):
+    """Forgotten password: a new one for a phone number, with no proof that the number is yours.
+
+    A stopgap until SMS codes work: anyone who knows a number can take over its account.
+    PASSWORD_RESET_WITHOUT_OTP=false turns it off.
+    """
+
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+    throttle_scope = "reset"
+    throttle_classes = [ScopedRateThrottle, ResetPhoneThrottle]
+
+    def post(self, request):
+        if not settings.PASSWORD_RESET_WITHOUT_OTP:
+            return Response({"detail": "পাসওয়ার্ড reset এখন বন্ধ আছে।"}, status=status.HTTP_403_FORBIDDEN)
+        s = PasswordResetSerializer(data=request.data)
+        s.is_valid(raise_exception=True)
+        s.user.set_password(s.validated_data["new_password"])
+        s.user.save(update_fields=["password"])
+        # Earlier wrong guesses must not block the first login with the new password.
+        cache.delete(PhoneRateThrottle().get_cache_key(request, self))
         return Response({"detail": "পাসওয়ার্ড বদলানো হয়েছে।"})
 
 

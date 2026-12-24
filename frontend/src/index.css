@@ -100,3 +100,36 @@
     .select::picker(select), .select::picker-icon { transition: none; }
   }
 }
+
+/* The phone menu (SideMenu in components/Layout.tsx): a <dialog> on the right half of the screen. */
+@layer components {
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: 50%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;
+    box-shadow: -8px 0 30px rgb(72 41 29 / 0.35);
+    translate: 100% 0;
+    transition: translate 0.28s ease-out, overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+  }
+  .drawer::backdrop {
+    background: rgb(72 41 29 / 0.25);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.28s, overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+  }
+  .drawer[open] { translate: 0 0; }
+  .drawer[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .drawer[open] { translate: 100% 0; }
+    .drawer[open]::backdrop { opacity: 0; }
+  }
+  html:has(.drawer[open]) { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .drawer, .drawer::backdrop { transition: none; }
+  }
+}

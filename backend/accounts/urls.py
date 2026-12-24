@@ -9,6 +9,7 @@ urlpatterns = [
     path("refresh/", TokenRefreshView.as_view()),
     path("me/", views.MeView.as_view()),
     path("password/", views.PasswordChangeView.as_view()),
+    path("password/reset/", views.PasswordResetView.as_view()),
     path("otp/request/", views.OtpRequestView.as_view()),
     path("otp/verify/", views.OtpVerifyView.as_view()),
 ]
