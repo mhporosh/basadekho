@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { HouseIcon, PlusIcon, UserIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -23,12 +24,12 @@ export function PropertiesPage() {
       <PageTitle
         title={t("nav.properties")}
         sub={t("properties.sub")}
-        action={<Button onClick={() => setEditBuilding("new")}>+ {t("properties.add_building")}</Button>}
+        action={<Button onClick={() => setEditBuilding("new")}><PlusIcon className="ico" /> {t("properties.add_building")}</Button>}
       />
       {buildings.data?.length === 0 && (
         <Empty title={t("properties.none")}>
           <p>{t("properties.none_sub")}</p>
-          <Button className="mt-4" onClick={() => setEditBuilding("new")}>+ {t("properties.add_building")}</Button>
+          <Button className="mt-4" onClick={() => setEditBuilding("new")}><PlusIcon className="ico" /> {t("properties.add_building")}</Button>
         </Empty>
       )}
       <div className="space-y-6">
@@ -36,14 +37,14 @@ export function PropertiesPage() {
           <Card key={b.id} className="overflow-hidden">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand bg-sand-light/50 px-5 py-4">
               <div>
-                <h2 className="text-lg font-bold">🏠 {b.name}</h2>
+                <h2 className="text-lg font-bold"><HouseIcon className="ico text-door" /> {b.name}</h2>
                 <p className="text-sm text-wood-soft">
                   {b.address}, {areaText(b.area_path, 3)} · {t("building.floors_n", { n: num(b.total_floors) })}
                 </p>
               </div>
               <div className="flex gap-2">
                 <Button size="sm" variant="secondary" onClick={() => setEditBuilding(b)}>{t("common.edit")}</Button>
-                <Button size="sm" onClick={() => setEditFlat({ building: b })}>+ {t("properties.add_flat")}</Button>
+                <Button size="sm" onClick={() => setEditFlat({ building: b })}><PlusIcon className="ico" /> {t("properties.add_flat")}</Button>
               </div>
             </div>
             <div className="divide-y divide-sand">
@@ -59,7 +60,7 @@ export function PropertiesPage() {
                   <div className="flex-1 text-sm">
                     {f.current_tenancy ? (
                       <Link to={`/tenancies/${f.current_tenancy.id}`} className="hover:underline">
-                        👤 {f.current_tenancy.tenant_name} <Badge status={f.current_tenancy.status} group="tenancy_status" />
+                        <UserIcon className="ico" /> {f.current_tenancy.tenant_name} <Badge status={f.current_tenancy.status} group="tenancy_status" />
                       </Link>
                     ) : (
                       <span className="text-wood-soft">{t("properties.vacant")}</span>
@@ -74,7 +75,7 @@ export function PropertiesPage() {
                       </Link>
                     ) : (!f.current_tenancy || f.current_tenancy.status === "notice_given") && (
                       <Link to={`/landlord/listings/new?flat=${f.id}`}>
-                        <Button size="sm" variant="secondary">+ {t("properties.post_tolet")}</Button>
+                        <Button size="sm" variant="secondary"><PlusIcon className="ico" /> {t("properties.post_tolet")}</Button>
                       </Link>
                     )}
                     <Button size="sm" variant="ghost" onClick={() => setEditFlat({ flat: f, building: b })}>{t("common.edit")}</Button>

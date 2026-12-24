@@ -48,7 +48,7 @@ A full-stack rental platform for Bangladesh, in Bangla. It takes landlords and t
 | | |
 |---|---|
 | Backend | Python, Django 5.2, Django REST Framework, JWT auth, Django Channels (WebSockets) |
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router, react-i18next |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router, react-i18next, Lucide icons |
 | Data | PostgreSQL (SQLite in development), Cloudinary for files |
 | Hosting | Render (API), Vercel (site), Neon (database) |
 

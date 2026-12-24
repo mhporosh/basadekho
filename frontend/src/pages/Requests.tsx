@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -80,7 +81,7 @@ function RequestRow({ r }: { r: RentRequest }) {
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sand font-bold">{person.full_name.slice(0, 1)}</span>
         <div>
           <p className="font-medium">
-            {person.full_name} {person.phone_verified && <span className="text-xs text-ok">✓</span>}
+            {person.full_name} {person.phone_verified && <CheckIcon className="ico text-ok" />}
           </p>
           <a href={`tel:${person.phone}`} className="text-sm text-door hover:underline">{person.phone}</a>
         </div>
@@ -91,7 +92,7 @@ function RequestRow({ r }: { r: RentRequest }) {
         {r.am_landlord && r.status === "pending" && (
           <>
             <Button size="sm" onClick={() => confirm(t("requests.confirm_accept")) && act.mutate("accept")} loading={act.isPending}>
-              ✓ {t("requests.accept")}
+              <CheckIcon className="ico" /> {t("requests.accept")}
             </Button>
             <Button size="sm" variant="danger" onClick={() => act.mutate("reject")} disabled={act.isPending}>
               {t("requests.reject")}

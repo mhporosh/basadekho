@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { BellIcon, MenuIcon, XIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -12,18 +13,34 @@ import { BackButton } from "./BackButton";
 import { Logo } from "./Logo";
 import { WakingNote } from "./Waking";
 
-function Dot({ n }: { n: number }) {
+/** Unread count on a header icon. */
+function Count({ n }: { n: number }) {
   if (!n) return null;
   return (
-    <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-door px-1 text-xs font-bold text-white">
+    <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-door px-1 text-xs font-bold text-white">
       {n > 99 ? "99+" : new Intl.NumberFormat("bn-BD").format(n)}
     </span>
   );
 }
 
-function useUnreadChats(enabled: boolean) {
-  const { data } = useQuery({ queryKey: ["conversations"], queryFn: () => api<Conversation[]>("/conversations/"), enabled });
-  return (data ?? []).reduce((s, c) => s + c.unread_count, 0);
+function ChatLink() {
+  const { t } = useTranslation();
+  const { data } = useQuery({ queryKey: ["conversations"], queryFn: () => api<Conversation[]>("/conversations/") });
+  return (
+    <NavLink
+      to="/chat"
+      aria-label={t("nav.chat")}
+      title={t("nav.chat")}
+      className={({ isActive }) => `relative rounded-lg p-2 text-cream ${isActive ? "bg-white/15" : "hover:bg-white/10"}`}
+    >
+      {/* Drawn for this site in Lucide's style (every other icon is from lucide-react, which has no messenger bubble). */}
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M12 3C6.9 3 3 6.7 3 11.4c0 2.6 1.2 4.8 3.1 6.3V21l3-1.6c.9.25 1.9.4 2.9.4 5.1 0 9-3.7 9-8.4S17.1 3 12 3Z" />
+        <path d="M7.6 13.3l2.9-3 2.8 2.1 3.1-3" />
+      </svg>
+      <Count n={(data ?? []).reduce((s, c) => s + c.unread_count, 0)} />
+    </NavLink>
+  );
 }
 
 function Bell() {
@@ -63,24 +80,19 @@ function Bell() {
         className="relative rounded-lg p-2 text-cream hover:bg-white/10"
         aria-label={t("nav.notifications")}
       >
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-        </svg>
-        {!!count.data?.count && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-door px-1 text-xs font-bold text-white">
-            {new Intl.NumberFormat("bn-BD").format(count.data.count)}
-          </span>
-        )}
+        <BellIcon className="h-6 w-6" />
+        <Count n={count.data?.count ?? 0} />
       </button>
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-xl border border-sand bg-cream text-wood shadow-xl">
+        // On phones it spans the screen under the header; hung from the bell it would run off the left edge.
+        <div className="fixed inset-x-3 top-16 z-40 mt-2 overflow-hidden sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:w-80 rounded-xl border border-sand bg-cream text-wood shadow-xl">
           <div className="flex items-center justify-between border-b border-sand px-4 py-2">
             <span className="font-semibold">{t("nav.notifications")}</span>
             <Link to="/notifications" onClick={() => setOpen(false)} className="text-sm text-door hover:underline">
               {t("common.see_all")}
             </Link>
           </div>
-          <div className="max-h-96 overflow-y-auto">
+          <div className="max-h-[min(24rem,70dvh)] overflow-y-auto">
             {list.data?.results.length === 0 && <p className="px-4 py-6 text-center text-wood-soft">{t("notif.none")}</p>}
             {list.data?.results.slice(0, 8).map((n) => (
               <button
@@ -120,9 +132,7 @@ function SideMenu({ open, onClose, children }: { open: boolean; onClose(): void;
     <dialog ref={ref} onClose={onClose} onClick={onClose} aria-label={t("nav.menu")} className="drawer bg-wood text-cream">
       <div className="flex justify-end p-2.5">
         <button className="rounded-lg p-2 hover:bg-white/10" aria-label={t("nav.close_menu")}>
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <XIcon className="h-6 w-6" />
         </button>
       </div>
       <nav className="flex flex-col gap-1 px-3 pb-6">{children}</nav>
@@ -135,17 +145,15 @@ export function Layout() {
   // Logged-out visitors get the same layout with only search and login links.
   const { user: me, loading, logout } = useAuth();
   const here = useLocation();
-  const unreadChats = useUnreadChats(!!me);
   const [menu, setMenu] = useState(false);
   const closeMenu = useCallback(() => setMenu(false), []);
 
-  const links: { to: string; label: string; show: boolean; badge?: number }[] = [
+  const links: { to: string; label: string; show: boolean }[] = [
     { to: "/", label: t("nav.search"), show: true },
     { to: "/saved", label: t("nav.saved"), show: !!me?.is_tenant },
     { to: "/landlord/properties", label: t("nav.properties"), show: !!me?.is_landlord },
     { to: "/landlord/listings", label: t("nav.my_listings"), show: !!me?.is_landlord },
     { to: "/requests", label: t("nav.requests"), show: !!me },
-    { to: "/chat", label: t("nav.chat"), show: !!me, badge: unreadChats },
     { to: "/tenancies", label: t("nav.tenancies"), show: !!me },
     { to: "/bills", label: t("nav.bills"), show: !!me },
   ];
@@ -159,7 +167,7 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 bg-wood bg-[repeating-linear-gradient(100deg,rgb(255_255_255/0.025)_0_2px,transparent_2px_9px)] shadow-md">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 max-[359px]:gap-1 max-[359px]:px-2">
           <Link to="/" className="shrink-0">
             <Logo light />
           </Link>
@@ -167,14 +175,14 @@ export function Layout() {
             {links.filter((l) => l.show).map((l) => (
               <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navCls}>
                 {l.label}
-                <Dot n={l.badge ?? 0} />
               </NavLink>
             ))}
           </nav>
           {me ? (
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ml-auto flex items-center sm:gap-1">
+              <ChatLink />
               <Bell />
-              <Link to="/profile" className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-cream hover:bg-white/10" title={t("nav.profile")}>
+              <Link to="/profile" className="flex items-center gap-2 rounded-lg px-1 py-1.5 text-cream sm:px-2 hover:bg-white/10" title={t("nav.profile")}>
                 {me.photo ? (
                   <img src={me.photo} alt="" className="h-8 w-8 rounded-full object-cover" />
                 ) : (
@@ -183,9 +191,7 @@ export function Layout() {
                 <span className="hidden max-w-32 truncate md:inline">{me.full_name}</span>
               </Link>
               <button onClick={() => setMenu(true)} className="rounded-lg p-2 text-cream hover:bg-white/10 lg:hidden" aria-label={t("nav.menu")} aria-expanded={menu}>
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+                <MenuIcon className="h-6 w-6" />
               </button>
             </div>
           ) : (
@@ -217,7 +223,6 @@ export function Layout() {
           {links.filter((l) => l.show).map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navCls}>
               {l.label}
-              <Dot n={l.badge ?? 0} />
             </NavLink>
           ))}
           <button onClick={logout} className="mt-2 border-t border-white/10 px-3 pb-2 pt-4 text-left font-medium text-cream/85 hover:text-white">

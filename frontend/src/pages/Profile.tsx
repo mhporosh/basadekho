@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { CameraIcon, CheckIcon, PencilIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -31,7 +32,7 @@ export function ProfilePage() {
           <p className="text-wood-soft">
             {me.phone}{" "}
             {me.phone_verified ? (
-              <span className="text-ok">✓ {t("profile.verified")}</span>
+              <span className="text-ok"><CheckIcon className="ico" /> {t("profile.verified")}</span>
             ) : (
               PHONE_OTP && <span className="text-warn">{t("profile.not_verified")}</span>
             )}
@@ -45,9 +46,7 @@ export function ProfilePage() {
           to="/profile/edit"
           className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-sand bg-white px-4 py-2 font-medium hover:bg-sand-light sm:w-auto"
         >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4" />
-          </svg>
+          <PencilIcon className="h-4 w-4" />
           {t("common.edit")}
         </Link>
       </Card>
@@ -125,10 +124,7 @@ function PhotoPicker() {
         <span className="relative mx-auto block h-24 w-24 rounded-full outline-door peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
           {me.photo ? <Avatar user={me} /> : <span className="block h-full rounded-full bg-door" />}
           <span className="absolute inset-0 flex items-center justify-center rounded-full bg-wood/45 text-white transition-colors group-hover:bg-wood/65">
-            <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
-              <circle cx="12" cy="13.5" r="3.5" />
-            </svg>
+            <CameraIcon className="h-9 w-9" strokeWidth={1.75} />
           </span>
         </span>
         <span className="mt-2 block text-sm font-medium text-door group-hover:underline">{t("profile.change_photo")}</span>

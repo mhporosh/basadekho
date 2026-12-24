@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -88,7 +89,7 @@ function BillRow({ b, showTenancy }: { b: Bill; showTenancy?: boolean }) {
               <Badge status={p.status} group="payment_status" />
               {b.am_landlord && p.status === "pending" && (
                 <span className="flex gap-2">
-                  <Button size="sm" onClick={() => decide.mutate({ id: p.id, a: "confirm" })} disabled={decide.isPending}>✓ {t("bills.got_it")}</Button>
+                  <Button size="sm" onClick={() => decide.mutate({ id: p.id, a: "confirm" })} disabled={decide.isPending}><CheckIcon className="ico" /> {t("bills.got_it")}</Button>
                   <Button size="sm" variant="danger" onClick={() => decide.mutate({ id: p.id, a: "reject" })} disabled={decide.isPending}>{t("bills.not_got")}</Button>
                 </span>
               )}

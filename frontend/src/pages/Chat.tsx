@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CameraIcon, CheckCheckIcon, CheckIcon, PhoneIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
@@ -42,7 +43,13 @@ export function ChatPage() {
               <span className="block truncate text-xs text-wood-soft">{c.listing_title}</span>
               <span className="flex items-center justify-between gap-2">
                 <span className={`truncate text-sm ${c.unread_count ? "font-semibold" : "text-wood-soft"}`}>
-                  {c.last_message ? (c.last_message.has_image && !c.last_message.body ? `📷 ${t("chat.photo")}` : c.last_message.body) : t("chat.start")}
+                  {!c.last_message ? (
+                    t("chat.start")
+                  ) : c.last_message.has_image && !c.last_message.body ? (
+                    <><CameraIcon className="ico mr-1" />{t("chat.photo")}</>
+                  ) : (
+                    c.last_message.body
+                  )}
                 </span>
                 {c.unread_count > 0 && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-door" />}
               </span>
@@ -134,8 +141,8 @@ function Thread({ conv }: { conv: Conversation }) {
           <Link to={`/listings/${conv.listing}`} className="block truncate text-sm text-door hover:underline">{conv.listing_title}</Link>
         </div>
         {conv.listing_status !== "active" && <Badge status={conv.listing_status} group="listing_status" />}
-        <a href={`tel:${conv.other_party.phone}`}>
-          <Button size="sm" variant="secondary">📞</Button>
+        <a href={`tel:${conv.other_party.phone}`} aria-label={conv.other_party.phone} title={conv.other_party.phone}>
+          <Button size="sm" variant="secondary"><PhoneIcon className="ico" /></Button>
         </a>
       </header>
       <div className="flex-1 space-y-2 overflow-y-auto bg-cream/60 px-4 py-4">
@@ -157,7 +164,7 @@ function Thread({ conv }: { conv: Conversation }) {
                   )}
                   {m.body && <p className="whitespace-pre-wrap break-words">{m.body}</p>}
                   <p className={`mt-0.5 text-right text-[11px] ${mine ? "text-cream/70" : "text-wood-soft"}`}>
-                    {time(m.created_at)} {mine && (m.read_at ? "✓✓" : "✓")}
+                    {time(m.created_at)} {mine && (m.read_at ? <CheckCheckIcon className="ico" /> : <CheckIcon className="ico" />)}
                   </p>
                 </div>
               </div>
@@ -169,8 +176,8 @@ function Thread({ conv }: { conv: Conversation }) {
       </div>
       {err && <p className="px-4 text-sm text-bad">{err}</p>}
       <form onSubmit={submit} className="flex items-end gap-2 border-t border-sand bg-white/80 p-3">
-        <label className="cursor-pointer rounded-lg p-2 text-xl text-wood-soft hover:bg-sand-light" title={t("chat.photo")}>
-          📷
+        <label className="shrink-0 cursor-pointer rounded-full p-2 text-door transition-colors hover:bg-door/10" title={t("chat.photo")}>
+          <CameraIcon className="h-6 w-6" />
           <input
             type="file"
             accept="image/*"

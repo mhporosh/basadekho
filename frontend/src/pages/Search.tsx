@@ -1,4 +1,5 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
+import { MinusIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
@@ -68,7 +69,7 @@ export function SearchPage() {
           </div>
           <AreaPicker value={filters.area ? Number(filters.area) : null} onChange={(id) => set("area", id)} />
           <button onClick={() => setMore((m) => !m)} className="text-sm font-medium text-door hover:underline">
-            {more ? t("search.less_filters") : t("search.more_filters")}
+            {more ? <MinusIcon className="ico" /> : <PlusIcon className="ico" />} {more ? t("search.less_filters") : t("search.more_filters")}
           </button>
           {more && (
             <div className="grid gap-3 rounded-xl bg-white/60 p-4 md:grid-cols-4">

@@ -1,3 +1,4 @@
+import { ChevronLeftIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -24,9 +25,7 @@ export function BackButton({ iconOnly, className = "" }: { iconOnly?: boolean; c
       aria-label={t("common.back")}
       className={`group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sand bg-white text-sm font-medium text-wood-soft shadow-sm transition-colors hover:border-door/40 hover:text-door ${iconOnly ? "p-2" : "py-1.5 pl-2.5 pr-4"} ${className}`}
     >
-      <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M15 5l-7 7 7 7" />
-      </svg>
+      <ChevronLeftIcon className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" strokeWidth={2.5} />
       {!iconOnly && t("common.back")}
     </button>
   );

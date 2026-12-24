@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckIcon, FileTextIcon, LockIcon, PaperclipIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -16,7 +17,7 @@ export function DocumentsTab({ x }: { x: Tenancy }) {
   const byKind = new Map(q.data?.map((d) => [d.kind, d]));
   return (
     <div className="space-y-3">
-      <Alert kind="info">🔒 {t("docs.private")}</Alert>
+      <Alert kind="info"><LockIcon className="ico" /> {t("docs.private")}</Alert>
       {CHOICES.doc_kind.map((kind) => (
         <DocRow key={kind} kind={kind} doc={byKind.get(kind)} x={x} />
       ))}
@@ -72,7 +73,7 @@ function DocRow({ kind, doc, x }: { kind: string; doc?: TenantDocument; x: Tenan
         <p className="font-semibold">{t(`choices.doc_kind.${kind}`)}</p>
         {doc ? (
           <p className="text-sm text-wood-soft">
-            {doc.is_hard_copy ? `📄 ${t("docs.hard_copy")}` : `📎 ${t("docs.soft_copy")}`} · {date(doc.created_at)}
+            {doc.is_hard_copy ? <FileTextIcon className="ico" /> : <PaperclipIcon className="ico" />} {t(doc.is_hard_copy ? "docs.hard_copy" : "docs.soft_copy")} · {date(doc.created_at)}
           </p>
         ) : (
           <p className="text-sm text-wood-soft">{t("tenancy.not_submitted")}</p>
@@ -85,7 +86,7 @@ function DocRow({ kind, doc, x }: { kind: string; doc?: TenantDocument; x: Tenan
         {x.am_landlord && doc && doc.status !== "approved" && (
           <>
             <Button size="sm" variant="danger" onClick={() => setAsking(true)}>{t("review_status.send_back")}</Button>
-            <Button size="sm" onClick={() => review.mutate("approve")} loading={review.isPending}>✓ {t("review_status.approve")}</Button>
+            <Button size="sm" onClick={() => review.mutate("approve")} loading={review.isPending}><CheckIcon className="ico" /> {t("review_status.approve")}</Button>
           </>
         )}
         {canUpload && (

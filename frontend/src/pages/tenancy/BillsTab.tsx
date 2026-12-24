@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PlusIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -34,7 +35,7 @@ export function BillsTab({ x }: { x: Tenancy }) {
         {x.am_landlord && active && (
           <div className="mb-4 flex flex-wrap gap-2">
             <Button onClick={() => generate.mutate()} loading={generate.isPending}>{t("bills.generate_month", { month: monthLabel(thisMonth()) })}</Button>
-            <Button variant="secondary" onClick={() => setAdding(true)}>+ {t("bills.add_one")}</Button>
+            <Button variant="secondary" onClick={() => setAdding(true)}><PlusIcon className="ico" /> {t("bills.add_one")}</Button>
           </div>
         )}
         {bills.isLoading ? <Loading /> : bills.data?.results.length ? <BillList bills={bills.data.results} /> : <Empty title={t("bills.none")}>{t("bills.none_sub")}</Empty>}
@@ -86,7 +87,7 @@ function Charges({ x }: { x: Tenancy }) {
                 <span className="w-28 shrink-0">
                   <Input type="number" min={1} defaultValue={Number(c.amount)} className="py-1 text-right" onBlur={(e) => Number(e.target.value) !== Number(c.amount) && update.mutate({ id: c.id, amount: e.target.value })} />
                 </span>
-                <button className="text-bad" onClick={() => remove.mutate(c.id)} aria-label={t("common.delete")}>×</button>
+                <button className="text-bad" onClick={() => remove.mutate(c.id)} aria-label={t("common.delete")}><XIcon className="ico" /></button>
               </>
             ) : (
               <b>{taka(c.amount)}</b>
@@ -104,7 +105,7 @@ function Charges({ x }: { x: Tenancy }) {
           <span className="w-24 shrink-0">
             <Input type="number" min={1} placeholder="৳" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </span>
-          <Button size="sm" onClick={() => add.mutate()} disabled={!type || !amount} loading={add.isPending}>+</Button>
+          <Button size="sm" onClick={() => add.mutate()} disabled={!type || !amount} loading={add.isPending}><PlusIcon className="ico" /></Button>
         </div>
       )}
     </Card>

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PlusIcon, StarIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -18,7 +19,7 @@ export function MyListingsPage() {
         title={t("nav.my_listings")}
         action={
           <Link to="/landlord/listings/new">
-            <Button>+ {t("properties.post_tolet")}</Button>
+            <Button><PlusIcon className="ico" /> {t("properties.post_tolet")}</Button>
           </Link>
         }
       />
@@ -198,7 +199,7 @@ function Photos({ listing }: { listing: ListingDetail }) {
                     Promise.all(order.map((x, n) => x.sort_order !== n && api(`/listing-images/${x.id}/`, { method: "PATCH", body: { sort_order: n } }))).then(refresh);
                   }}
                 >
-                  {i === 0 ? `★ ${t("editor.cover")}` : t("editor.make_cover")}
+                  {i === 0 ? <><StarIcon className="ico" fill="currentColor" /> {t("editor.cover")}</> : t("editor.make_cover")}
                 </button>
                 <button className="text-bad hover:underline" onClick={() => remove.mutate(im.id)}>{t("common.delete")}</button>
               </div>
@@ -210,12 +211,12 @@ function Photos({ listing }: { listing: ListingDetail }) {
             <img src={f.url} alt="" className="aspect-[4/3] w-full object-cover" />
             <div className="flex gap-2 p-2">
               <Input list="captions" value={f.caption} placeholder={t("editor.caption")} onChange={(e) => setFiles(files.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)))} />
-              <button className="px-2 text-bad" onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={t("common.delete")}>×</button>
+              <button className="px-2 text-bad" onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={t("common.delete")}><XIcon className="ico" /></button>
             </div>
           </div>
         ))}
         <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-sand bg-sand-light/40 text-wood-soft hover:border-door hover:text-door">
-          <span className="text-3xl">+</span>
+          <PlusIcon className="h-8 w-8" />
           <span>{t("editor.add_photos")}</span>
           <input
             type="file"

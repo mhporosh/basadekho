@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckIcon, LockIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -91,7 +92,7 @@ export function FormTab({ x }: { x: Tenancy }) {
         {x.am_landlord && form && form.status !== "approved" && (
           <span className="ml-auto flex gap-2">
             <Button size="sm" variant="danger" onClick={() => review.mutate("resubmit")} disabled={review.isPending}>{t("review_status.send_back")}</Button>
-            <Button size="sm" onClick={() => review.mutate("approve")} loading={review.isPending}>✓ {t("review_status.approve")}</Button>
+            <Button size="sm" onClick={() => review.mutate("approve")} loading={review.isPending}><CheckIcon className="ico" /> {t("review_status.approve")}</Button>
           </span>
         )}
       </div>
@@ -104,7 +105,7 @@ export function FormTab({ x }: { x: Tenancy }) {
           <Card className="p-5">
             <h3 className="mb-4 font-bold">{t("form.personal")}</h3>
             <div className="grid gap-4 md:grid-cols-2">{TEXT_FIELDS.map(({ k, long }) => input(k, long))}</div>
-            {!locked && <p className="mt-3 text-xs text-wood-soft">🔒 {t("form.nid_private")}</p>}
+            {!locked && <p className="mt-3 text-xs text-wood-soft"><LockIcon className="ico" /> {t("form.nid_private")}</p>}
           </Card>
           <Card className="p-5">
             <h3 className="mb-4 font-bold">{t("form.members")}</h3>

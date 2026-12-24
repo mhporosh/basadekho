@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { ZoomInIcon, ZoomOutIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -126,7 +127,7 @@ export function PhotoCropper({ file, onConfirm, onClose }: { file: File; onConfi
           </div>
           <p className="text-center text-sm text-wood-soft">{t("profile.crop_hint")}</p>
           <label className="mx-auto flex max-w-72 items-center gap-3 text-wood-soft">
-            <span aria-hidden className="text-lg leading-none">−</span>
+            <ZoomOutIcon className="h-5 w-5 shrink-0" />
             <input
               type="range"
               min={1}
@@ -137,7 +138,7 @@ export function PhotoCropper({ file, onConfirm, onClose }: { file: File; onConfi
               aria-label="Zoom"
               className="w-full accent-door"
             />
-            <span aria-hidden className="text-lg leading-none">+</span>
+            <ZoomInIcon className="h-5 w-5 shrink-0" />
           </label>
           {send.error && <Alert>{errorText(send.error)}</Alert>}
           <div className="flex justify-end gap-2">

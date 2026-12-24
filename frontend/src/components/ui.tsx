@@ -1,3 +1,4 @@
+import { CheckIcon, EyeIcon, EyeOffIcon, StarIcon, XIcon } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -76,11 +77,7 @@ export function PasswordInput({ className, ...rest }: Omit<InputHTMLAttributes<H
         title={t(shown ? "auth.hide_password" : "auth.show_password")}
         className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-wood-soft hover:text-door"
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-          <circle cx="12" cy="12" r="3" />
-          {shown && <path d="M4 4l16 16" />}
-        </svg>
+        {shown ? <EyeOffIcon className="h-5 w-5" /> : <EyeIcon className="h-5 w-5" />}
       </button>
     </span>
   );
@@ -247,8 +244,8 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
         <div className="p-6">
           <div className="mb-4 flex items-center justify-between gap-4">
             <h2 className="text-xl font-bold">{title}</h2>
-            <button onClick={onClose} className="rounded-lg px-2 text-2xl leading-none text-wood-soft hover:bg-sand-light" aria-label="close">
-              ×
+            <button onClick={onClose} className="rounded-lg p-1.5 text-wood-soft hover:bg-sand-light" aria-label="close">
+              <XIcon className="h-5 w-5" />
             </button>
           </div>
           {children}
@@ -270,7 +267,7 @@ export function Stars({ value, onChange, size = "md" }: { value: number; onChang
           onClick={() => onChange?.(i)}
           className={cx(i <= Math.round(value) ? "text-door" : "text-sand", onChange && "cursor-pointer hover:scale-110")}
         >
-          ★
+          <StarIcon className="h-[1.15em] w-[1.15em]" fill="currentColor" />
         </button>
       ))}
     </span>
@@ -299,7 +296,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
 export function Feature({ on, label }: { on: boolean; label: string }) {
   return (
     <span className={cx("inline-flex items-center gap-1.5", on ? "text-wood" : "text-wood-soft/60 line-through")}>
-      <span className={on ? "text-ok" : "text-wood-soft/50"}>{on ? "✓" : "✕"}</span>
+      {on ? <CheckIcon className="ico text-ok" /> : <XIcon className="ico text-wood-soft/50" />}
       {label}
     </span>
   );

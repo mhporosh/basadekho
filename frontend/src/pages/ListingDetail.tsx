@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckIcon, HeartIcon, LockIcon, MapPinIcon, MessageCircleIcon, PhoneIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -81,7 +82,7 @@ export function ListingDetailPage() {
           <div>
             <h1 className="text-2xl font-bold leading-snug md:text-3xl">{l.title}</h1>
             <p className="mt-1 text-wood-soft">
-              📍 {l.building.address}, {areaText(l.building.area_path, 4)}
+              <MapPinIcon className="ico" /> {l.building.address}, {areaText(l.building.area_path, 4)}
             </p>
           </div>
           {l.status !== "active" && <Badge status={l.status} group="listing_status" />}
@@ -221,11 +222,12 @@ export function ListingDetailPage() {
                   loading={chat.isPending}
                   onClick={() => (l.conversation_id ? nav(`/chat/${l.conversation_id}`) : chat.mutate())}
                 >
-                  💬 {t("listing.chat")}
+                  <MessageCircleIcon className="ico" /> {t("listing.chat")}
                 </Button>
               )}
               <Button variant="ghost" className="w-full" onClick={() => save.mutate()} loading={save.isPending}>
-                {l.is_saved ? `♥ ${t("listing.saved")}` : `♡ ${t("listing.save")}`}
+                <HeartIcon className={`ico ${l.is_saved ? "text-door" : ""}`} fill={l.is_saved ? "currentColor" : "none"} />
+                {t(l.is_saved ? "listing.saved" : "listing.save")}
               </Button>
             </div>
           )}
@@ -244,18 +246,18 @@ export function ListingDetailPage() {
                 )}
                 <div>
                   <p className="font-semibold">{l.landlord.full_name}</p>
-                  {l.landlord.phone_verified && <p className="text-xs text-ok">✓ {t("profile.verified")}</p>}
+                  {l.landlord.phone_verified && <p className="text-xs text-ok"><CheckIcon className="ico" /> {t("profile.verified")}</p>}
                 </div>
               </div>
               {!l.is_owner && (
                 <a href={`tel:${l.landlord.phone}`} className="mt-4 block">
-                  <Button variant="secondary" className="w-full">📞 {l.landlord.phone}</Button>
+                  <Button variant="secondary" className="w-full"><PhoneIcon className="ico" /> {l.landlord.phone}</Button>
                 </a>
               )}
             </>
           ) : (
             <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sand text-xl">🔒</span>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sand"><LockIcon className="h-5 w-5" /></span>
               <p className="text-sm">
                 {t("listing.landlord_locked")}{" "}
                 <Link to="/login" state={{ from: here.pathname }} className="font-semibold text-door hover:underline">

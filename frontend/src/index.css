@@ -133,3 +133,14 @@
     .drawer, .drawer::backdrop { transition: none; }
   }
 }
+
+/* An icon (lucide-react) in a line of text: grows with the text and sits on its middle. */
+@layer components {
+  .ico {
+    display: inline-block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.22em;
+  }
+}

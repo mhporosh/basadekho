@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -34,9 +35,9 @@ function LandlordSummary() {
   return (
     <div>
       <div className="mb-5 flex items-center gap-2">
-        <Button variant="secondary" size="sm" onClick={() => setMonth(shiftMonth(month, -1))} aria-label="previous">←</Button>
+        <Button variant="secondary" size="sm" onClick={() => setMonth(shiftMonth(month, -1))} aria-label="previous"><ChevronLeftIcon className="ico" /></Button>
         <span className="min-w-36 text-center text-lg font-bold">{monthLabel(month)}</span>
-        <Button variant="secondary" size="sm" onClick={() => setMonth(shiftMonth(month, 1))} aria-label="next">→</Button>
+        <Button variant="secondary" size="sm" onClick={() => setMonth(shiftMonth(month, 1))} aria-label="next"><ChevronRightIcon className="ico" /></Button>
       </div>
       {q.isLoading || !s ? (
         <Loading />

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
@@ -79,7 +80,7 @@ function Step({ done, label, children }: { done: boolean; label: string; childre
   return (
     <li className="flex gap-3">
       <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold ${done ? "bg-ok text-white" : "border-2 border-sand bg-white"}`}>
-        {done ? "✓" : ""}
+        {done && <CheckIcon className="h-4 w-4" strokeWidth={3} />}
       </span>
       <div>
         <p className="font-medium">{label}</p>

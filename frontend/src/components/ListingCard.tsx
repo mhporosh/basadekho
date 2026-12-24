@@ -1,3 +1,4 @@
+import { HeartIcon, MapPinIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
@@ -30,11 +31,11 @@ export function ListingCard({ listing: l, showStatus }: { listing: Listing; show
             <Badge status={l.status} group="listing_status" />
           </span>
         )}
-        {l.is_saved && !showStatus && <span className="absolute right-3 top-3 text-2xl text-door drop-shadow">♥</span>}
+        {l.is_saved && !showStatus && <HeartIcon className="absolute right-3 top-3 h-6 w-6 text-door drop-shadow" fill="currentColor" />}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <h3 className="line-clamp-2 font-semibold leading-snug group-hover:text-door">{l.title}</h3>
-        <p className="text-sm text-wood-soft">📍 {areaText(l.building.area_path, 3)}</p>
+        <p className="text-sm text-wood-soft"><MapPinIcon className="ico" /> {areaText(l.building.area_path, 3)}</p>
         <p className="text-sm">
           {t("listing.beds", { n: num(l.flat.bedrooms) })} · {t("listing.baths", { n: num(l.flat.bathrooms) })}
           {l.flat.size_sqft ? ` · ${num(l.flat.size_sqft)} ${t("listing.sqft")}` : ""}

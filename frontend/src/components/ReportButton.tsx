@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { FlagIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -22,7 +23,7 @@ export function ReportButton({ target, small }: { target: { listing?: number; re
   return (
     <>
       <button onClick={() => setOpen(true)} className={`text-wood-soft hover:text-bad hover:underline ${small ? "text-xs" : "text-sm"}`}>
-        ⚑ {t("report.button")}
+        <FlagIcon className="ico" /> {t("report.button")}
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title={t("report.title")}>
         <div className="space-y-4">
