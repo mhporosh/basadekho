@@ -203,7 +203,7 @@ class ListingWriteSerializer(serializers.ModelSerializer):
 
     def validate_status(self, value):
         if value == Listing.Status.RENTED:
-            raise serializers.ValidationError("Request confirm করলে পোস্ট নিজে থেকেই “ভাড়া হয়ে গেছে” হবে।")
+            raise serializers.ValidationError("রিকোয়েস্ট কনফার্ম করলে পোস্ট নিজে থেকেই “ভাড়া হয়ে গেছে” হবে।")
         if self.instance and self.instance.status == Listing.Status.RENTED:
             raise serializers.ValidationError("ভাড়া হয়ে যাওয়া পোস্ট আর চালু করা যাবে না, নতুন পোস্ট দিন।")
         return value
@@ -218,7 +218,7 @@ class ListingWriteSerializer(serializers.ModelSerializer):
         if not self.instance:
             if flat.listings.filter(status__in=Listing.OPEN_STATUSES).exists():
                 raise serializers.ValidationError(
-                    "এই ফ্ল্যাটের একটি পোস্ট আগেই আছে। সেটি edit করুন, অথবা ভাড়া হয়ে গেলে নতুন পোস্ট দিন।"
+                    "এই ফ্ল্যাটের একটি পোস্ট আগেই আছে। সেটি এডিট করুন, অথবা ভাড়া হয়ে গেলে নতুন পোস্ট দিন।"
                 )
         if attrs.get("status") == Listing.Status.ACTIVE:
             from rentals.models import Tenancy
@@ -226,6 +226,6 @@ class ListingWriteSerializer(serializers.ModelSerializer):
             t = flat.active_tenancy()
             if t and t.status != Tenancy.Status.NOTICE_GIVEN:
                 raise serializers.ValidationError(
-                    "ফ্ল্যাটে এখন ভাড়াটিয়া আছেন। তিনি নোটিশ দিলে বা Tenancy শেষ হলে পোস্ট চালু করা যাবে।"
+                    "ফ্ল্যাটে এখন ভাড়াটিয়া আছেন। তিনি নোটিশ দিলে বা ভাড়া শেষ হলে পোস্ট চালু করা যাবে।"
                 )
         return attrs

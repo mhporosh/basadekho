@@ -18,7 +18,7 @@ class Review(TimeStampedModel):
     rating = models.PositiveSmallIntegerField(verbose_name="রেটিং")
     comment = models.TextField(blank=True, verbose_name="মন্তব্য")
     reply = models.TextField(blank=True, help_text="অপর পক্ষের জবাব", verbose_name="উত্তর")
-    is_hidden = models.BooleanField(default=False, help_text="admin চাইলে লুকাতে পারবেন", verbose_name="লুকানো")
+    is_hidden = models.BooleanField(default=False, help_text="অ্যাডমিন চাইলে লুকাতে পারবেন", verbose_name="লুকানো")
 
     def __str__(self):
         return f"{self.author}: {self.rating}★ ({self.get_target_display()})"
@@ -38,10 +38,10 @@ class Notification(TimeStampedModel):
     """ব্যবহারকারীর notification।"""
 
     class Kind(models.TextChoices):
-        REQUEST_RECEIVED = "request_received", "নতুন ভাড়ার request এসেছে"
-        REQUEST_ACCEPTED = "request_accepted", "ভাড়ার request গৃহীত"
-        REQUEST_REJECTED = "request_rejected", "ভাড়ার request বাতিল"
-        REQUEST_WITHDRAWN = "request_withdrawn", "ভাড়াটিয়া request তুলে নিয়েছেন"
+        REQUEST_RECEIVED = "request_received", "নতুন ভাড়ার রিকোয়েস্ট এসেছে"
+        REQUEST_ACCEPTED = "request_accepted", "ভাড়ার রিকোয়েস্ট গৃহীত"
+        REQUEST_REJECTED = "request_rejected", "ভাড়ার রিকোয়েস্ট বাতিল"
+        REQUEST_WITHDRAWN = "request_withdrawn", "ভাড়াটিয়া রিকোয়েস্ট তুলে নিয়েছেন"
         NEW_MESSAGE = "new_message", "নতুন মেসেজ"
         FORM_SUBMITTED = "form_submitted", "থানার ফরম জমা হয়েছে"
         FORM_APPROVED = "form_approved", "থানার ফরম অনুমোদিত"
@@ -55,9 +55,9 @@ class Notification(TimeStampedModel):
         PAYMENT_CONFIRMED = "payment_confirmed", "টাকা পাওয়া নিশ্চিত"
         PAYMENT_NOT_RECEIVED = "payment_not_received", "টাকা পাওয়া যায়নি"
         NOTICE_GIVEN = "notice_given", "বাসা ছাড়ার নোটিশ"
-        TENANCY_ENDED = "tenancy_ended", "Tenancy শেষ"
-        REVIEW_RECEIVED = "review_received", "নতুন review"
-        REVIEW_REPLY = "review_reply", "Review এর জবাব"
+        TENANCY_ENDED = "tenancy_ended", "ভাড়া শেষ"
+        REVIEW_RECEIVED = "review_received", "নতুন রিভিউ"
+        REVIEW_REPLY = "review_reply", "রিভিউয়ের জবাব"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications", verbose_name="ব্যবহারকারী")
     kind = models.CharField(max_length=30, choices=Kind.choices, verbose_name="ধরন")

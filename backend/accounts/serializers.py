@@ -49,7 +49,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         validate_bd_phone(value)
         value = normalize_phone(value)
         if User.objects.filter(phone=value).exists():
-            raise serializers.ValidationError("এই নম্বর দিয়ে আগেই account খোলা হয়েছে।")
+            raise serializers.ValidationError("এই নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।")
         return value
 
     def validate(self, attrs):
@@ -94,7 +94,7 @@ class PasswordResetSerializer(serializers.Serializer):
         # Staff can open /admin and everyone's data, so their password is never reset from here.
         self.user = User.objects.filter(phone=normalize_phone(value), is_active=True, is_staff=False, is_superuser=False).first()
         if not self.user:
-            raise serializers.ValidationError("এই নম্বরে কোনো account পাওয়া যায়নি।")
+            raise serializers.ValidationError("এই নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি।")
         return value
 
     def validate(self, attrs):

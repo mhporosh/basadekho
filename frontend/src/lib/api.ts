@@ -125,7 +125,7 @@ export async function blobUrl(path: string): Promise<string> {
 /** Flatten DRF error bodies into one readable line. */
 export function errorText(e: unknown, fallback = "কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।"): string {
   if (!(e instanceof ApiError)) return fallback;
-  if (e.status === 0 || e.status >= 500) return "Server এ সমস্যা হয়েছে, একটু পরে চেষ্টা করুন।";
+  if (e.status === 0 || e.status >= 500) return "সার্ভারে সমস্যা হয়েছে, একটু পরে চেষ্টা করুন।";
   const out: string[] = [];
   const walk = (v: unknown) => {
     if (typeof v === "string") out.push(v);

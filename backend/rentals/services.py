@@ -20,11 +20,11 @@ def accept_request(req: RentRequest) -> Tenancy:
     req = RentRequest.objects.select_for_update().select_related("listing__flat__building").get(pk=req.pk)
     listing = Listing.objects.select_for_update().get(pk=req.listing_id)
     if req.status != RentRequest.Status.PENDING:
-        raise ValidationError({"detail": "এই request এর সিদ্ধান্ত আগেই নেওয়া হয়েছে।"})
+        raise ValidationError({"detail": "এই রিকোয়েস্টের সিদ্ধান্ত আগেই নেওয়া হয়েছে।"})
     if listing.status == Listing.Status.RENTED:
         raise ValidationError({"detail": "এই পোস্টের বাসা আগেই ভাড়া হয়ে গেছে।"})
     if listing.flat.tenancies.filter(is_active=True).exists():
-        raise ValidationError({"detail": "ফ্ল্যাটে আগের ভাড়াটিয়ার Tenancy এখনো চলছে। আগে সেটি শেষ করুন।"})
+        raise ValidationError({"detail": "ফ্ল্যাটে আগের ভাড়াটিয়ার ভাড়া এখনো চলছে। আগে সেটি শেষ করুন।"})
 
     now = timezone.now()
     req.status = RentRequest.Status.ACCEPTED
@@ -57,7 +57,7 @@ def accept_request(req: RentRequest) -> Tenancy:
 
 def reject_request(req: RentRequest):
     if req.status != RentRequest.Status.PENDING:
-        raise ValidationError({"detail": "এই request এর সিদ্ধান্ত আগেই নেওয়া হয়েছে।"})
+        raise ValidationError({"detail": "এই রিকোয়েস্টের সিদ্ধান্ত আগেই নেওয়া হয়েছে।"})
     req.status = RentRequest.Status.REJECTED
     req.decided_at = timezone.now()
     req.save(update_fields=["status", "decided_at", "updated_at"])
@@ -66,7 +66,7 @@ def reject_request(req: RentRequest):
 
 def withdraw_request(req: RentRequest):
     if req.status != RentRequest.Status.PENDING:
-        raise ValidationError({"detail": "শুধু অপেক্ষমাণ request তুলে নেওয়া যায়।"})
+        raise ValidationError({"detail": "শুধু অপেক্ষমাণ রিকোয়েস্ট তুলে নেওয়া যায়।"})
     req.status = RentRequest.Status.WITHDRAWN
     req.decided_at = timezone.now()
     req.save(update_fields=["status", "decided_at", "updated_at"])
@@ -87,7 +87,7 @@ def maybe_start(tenancy: Tenancy):
 
 def give_notice(tenancy: Tenancy, by, end_date, leave_reason=""):
     if tenancy.status not in (Tenancy.Status.DOCS_PENDING, Tenancy.Status.ONGOING):
-        raise ValidationError({"detail": "এই Tenancy তে এখন নোটিশ দেওয়া যাবে না।"})
+        raise ValidationError({"detail": "এই ভাড়ায় এখন নোটিশ দেওয়া যাবে না।"})
     tenancy.status = Tenancy.Status.NOTICE_GIVEN
     tenancy.end_date = end_date
     if by.pk == tenancy.tenant_id and leave_reason:
@@ -99,7 +99,7 @@ def give_notice(tenancy: Tenancy, by, end_date, leave_reason=""):
 
 def end_tenancy(tenancy: Tenancy, by, end_date=None, leave_reason=""):
     if tenancy.status == Tenancy.Status.ENDED:
-        raise ValidationError({"detail": "এই Tenancy আগেই শেষ হয়েছে।"})
+        raise ValidationError({"detail": "এই ভাড়া আগেই শেষ হয়েছে।"})
     tenancy.status = Tenancy.Status.ENDED
     tenancy.end_date = end_date or tenancy.end_date or timezone.localdate()
     if by.pk == tenancy.tenant_id and leave_reason:

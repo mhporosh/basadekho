@@ -36,7 +36,7 @@ def landlord_tenancy(user, tenancy):
     if tenancy.flat.building.owner_id != user.pk:
         raise PermissionDenied("শুধু বাড়িওয়ালা এই কাজ করতে পারবেন।")
     if not tenancy.is_active:
-        raise ValidationError({"tenancy": "এই Tenancy শেষ হয়ে গেছে।"})
+        raise ValidationError({"tenancy": "এই ভাড়া শেষ হয়ে গেছে।"})
     return tenancy
 
 

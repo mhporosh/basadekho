@@ -141,7 +141,7 @@ class TenancyViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
         t = self.get_object()
         require_landlord(t.landlord_id, request.user)
         if t.status != Tenancy.Status.DOCS_PENDING:
-            raise ValidationError({"detail": "Tenancy আগেই চালু হয়েছে।"})
+            raise ValidationError({"detail": "ভাড়া আগেই চালু হয়েছে।"})
         t.status = Tenancy.Status.ONGOING
         t.save()
         return self._ok(t)
@@ -228,7 +228,7 @@ class TenantDocumentViewSet(mixins.RetrieveModelMixin, mixins.DestroyModelMixin,
         """Streams the private file: only the tenant and that flat's landlord get here."""
         doc = self.get_object()
         if not doc.file:
-            raise ValidationError({"detail": "এই কাগজের hard copy দেওয়া হয়েছে, ফাইল নেই।"})
+            raise ValidationError({"detail": "এই কাগজের হার্ড কপি দেওয়া হয়েছে, ফাইল নেই।"})
         ctype = mimetypes.guess_type(doc.file.name)[0] or "application/octet-stream"
         resp = FileResponse(doc.file.open("rb"), content_type=ctype)
         resp["Content-Disposition"] = f'inline; filename="{doc.kind}{doc.file.name[doc.file.name.rfind("."):]}"'

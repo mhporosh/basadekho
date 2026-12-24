@@ -32,7 +32,7 @@ class ConversationViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, view
             Listing.objects.select_related("flat__building"), pk=request.data.get("listing")
         )
         if listing.flat.building.owner_id == request.user.pk:
-            return Response({"detail": "নিজের পোস্টে chat শুরু করা যায় না।"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "নিজের পোস্টে চ্যাট শুরু করা যায় না।"}, status=status.HTTP_400_BAD_REQUEST)
         conv = Conversation.objects.filter(listing=listing, tenant=request.user).first()
         if conv is None:
             if listing.status != Listing.Status.ACTIVE:

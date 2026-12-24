@@ -49,7 +49,7 @@ class ReviewViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixins.Retri
 
     def perform_update(self, s):
         if s.instance.author_id != self.request.user.pk:
-            raise PermissionDenied("শুধু লেখক review বদলাতে পারবেন।")
+            raise PermissionDenied("শুধু লেখক রিভিউ বদলাতে পারবেন।")
         s.save()
 
     @action(detail=True, methods=["post"])

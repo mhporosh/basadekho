@@ -8,7 +8,7 @@ msgstr ""
 
 # --- contrib/admin/django.po
 msgid "Please enter the correct %(username)s and password for a staff account. Note that both fields may be case-sensitive."
-msgstr "স্টাফ account-এর সঠিক %(username)s ও পাসওয়ার্ড দিন। খেয়াল রাখুন, বড়-ছোট হাতের অক্ষর আলাদা ধরা হতে পারে।"
+msgstr "স্টাফ অ্যাকাউন্টের সঠিক %(username)s ও পাসওয়ার্ড দিন। খেয়াল রাখুন, বড়-ছোট হাতের অক্ষর আলাদা ধরা হতে পারে।"
 
 msgid "Addition"
 msgstr "যোগ"
@@ -75,7 +75,7 @@ msgid "%(app)s administration"
 msgstr "%(app)s পরিচালনা"
 
 msgid "There’s been an error. It’s been reported to the site administrators via email and should be fixed shortly. Thanks for your patience."
-msgstr "একটি সমস্যা হয়েছে। সাইটের দায়িত্বপ্রাপ্তদের email-এ জানানো হয়েছে, শিগগিরই ঠিক করা হবে। ধৈর্যের জন্য ধন্যবাদ।"
+msgstr "একটি সমস্যা হয়েছে। সাইটের দায়িত্বপ্রাপ্তদের ইমেইলে জানানো হয়েছে, শিগগিরই ঠিক করা হবে। ধৈর্যের জন্য ধন্যবাদ।"
 
 msgid "View site"
 msgstr "সাইট দেখুন"
@@ -90,7 +90,7 @@ msgid "Objects"
 msgstr "তথ্যসমূহ"
 
 msgid "Deleting the selected %(objects_name)s would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
-msgstr "বাছাই করা %(objects_name)s মুছলে সম্পর্কিত তথ্যও মুছে যাবে, কিন্তু নিচের ধরনের তথ্য মোছার অনুমতি আপনার account-এর নেই:"
+msgstr "বাছাই করা %(objects_name)s মুছলে সম্পর্কিত তথ্যও মুছে যাবে, কিন্তু নিচের ধরনের তথ্য মোছার অনুমতি আপনার অ্যাকাউন্টের নেই:"
 
 msgid "Deleting the selected %(objects_name)s would require deleting the following protected related objects:"
 msgstr "বাছাই করা %(objects_name)s মুছতে হলে নিচের সুরক্ষিত সম্পর্কিত তথ্যও মুছতে হবে:"
@@ -102,7 +102,7 @@ msgid "Recent actions"
 msgstr "সাম্প্রতিক কাজ"
 
 msgid "You are authenticated as %(username)s, but are not authorized to access this page. Would you like to login to a different account?"
-msgstr "আপনি %(username)s হিসেবে login করেছেন, কিন্তু এই পাতা দেখার অনুমতি নেই। অন্য account দিয়ে login করবেন?"
+msgstr "আপনি %(username)s হিসেবে লগইন করেছেন, কিন্তু এই পাতা দেখার অনুমতি নেই। অন্য অ্যাকাউন্ট দিয়ে লগইন করবেন?"
 
 msgid "Toggle navigation"
 msgstr "মেনু খুলুন/বন্ধ করুন"
@@ -119,7 +119,7 @@ msgstr[0] "এন্ট্রি"
 msgstr[1] "এন্ট্রি"
 
 msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
-msgstr "এই তথ্যের কোনো পরিবর্তনের ইতিহাস নেই। সম্ভবত এটি এই admin থেকে যোগ করা হয়নি।"
+msgstr "এই তথ্যের কোনো পরিবর্তনের ইতিহাস নেই। সম্ভবত এটি এই অ্যাডমিন থেকে যোগ করা হয়নি।"
 
 msgid "Popup closing…"
 msgstr "পপআপ বন্ধ হচ্ছে…"
@@ -154,16 +154,16 @@ msgid "Change or view list link"
 msgstr "তালিকা দেখা বা পরিবর্তনের লিংক"
 
 msgid "Disable password-based authentication"
-msgstr "পাসওয়ার্ড দিয়ে login বন্ধ করুন"
+msgstr "পাসওয়ার্ড দিয়ে লগইন বন্ধ করুন"
 
 msgid "Enable password-based authentication"
-msgstr "পাসওয়ার্ড দিয়ে login চালু করুন"
+msgstr "পাসওয়ার্ড দিয়ে লগইন চালু করুন"
 
 msgid "Error:"
 msgstr "সমস্যা:"
 
 msgid "Forgotten your login credentials?"
-msgstr "login তথ্য ভুলে গেছেন?"
+msgstr "লগইন তথ্য ভুলে গেছেন?"
 
 msgid "Hide counts"
 msgstr "সংখ্যা লুকান"
@@ -193,7 +193,7 @@ msgid "Skip to main content"
 msgstr "মূল অংশে যান"
 
 msgid "This action will <strong>enable</strong> password-based authentication for this user."
-msgstr "এতে এই ব্যবহারকারীর জন্য পাসওয়ার্ড দিয়ে login <strong>চালু</strong> হবে।"
+msgstr "এতে এই ব্যবহারকারীর জন্য পাসওয়ার্ড দিয়ে লগইন <strong>চালু</strong> হবে।"
 
 msgid "Toggle theme (current theme: auto)"
 msgstr "থিম বদলান (এখন: স্বয়ংক্রিয়)"
@@ -271,7 +271,7 @@ msgid "Password reset on %(site_name)s"
 msgstr "%(site_name)s-এ পাসওয়ার্ড রিসেট"
 
 msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
-msgstr "সঠিক username দিন। শুধু অক্ষর, সংখ্যা ও @/./+/-/_ ব্যবহার করা যাবে।"
+msgstr "সঠিক ইউজারনেম দিন। শুধু অক্ষর, সংখ্যা ও @/./+/-/_ ব্যবহার করা যাবে।"
 
 msgid "Password reset sent"
 msgstr "পাসওয়ার্ড রিসেটের লিংক পাঠানো হয়েছে"
@@ -286,16 +286,16 @@ msgid "Enabled"
 msgstr "চালু"
 
 msgid "Enable password-based authentication for this user by setting a password."
-msgstr "পাসওয়ার্ড সেট করে এই ব্যবহারকারীর জন্য পাসওয়ার্ড দিয়ে login চালু করুন।"
+msgstr "পাসওয়ার্ড সেট করে এই ব্যবহারকারীর জন্য পাসওয়ার্ড দিয়ে লগইন চালু করুন।"
 
 msgid "Enter a valid username. This value may contain only unaccented lowercase a-z and uppercase A-Z letters, numbers, and @/./+/-/_ characters."
-msgstr "সঠিক username দিন। শুধু ইংরেজি a-z, A-Z অক্ষর, সংখ্যা ও @/./+/-/_ ব্যবহার করা যাবে।"
+msgstr "সঠিক ইউজারনেম দিন। শুধু ইংরেজি a-z, A-Z অক্ষর, সংখ্যা ও @/./+/-/_ ব্যবহার করা যাবে।"
 
 msgid "Password-based authentication"
-msgstr "পাসওয়ার্ড দিয়ে login"
+msgstr "পাসওয়ার্ড দিয়ে লগইন"
 
 msgid "Password-based authentication was disabled."
-msgstr "পাসওয়ার্ড দিয়ে login বন্ধ করা হয়েছে।"
+msgstr "পাসওয়ার্ড দিয়ে লগইন বন্ধ করা হয়েছে।"
 
 msgid "Raw passwords are not stored, so there is no way to see the user’s password."
 msgstr "পাসওয়ার্ড সরাসরি রাখা হয় না, তাই ব্যবহারকারীর পাসওয়ার্ড দেখা যায় না।"
@@ -315,7 +315,7 @@ msgstr[0] "পাসওয়ার্ডটি খুব ছোট। অন্
 msgstr[1] "পাসওয়ার্ডটি খুব ছোট। অন্তত %d অক্ষর হতে হবে।"
 
 msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
-msgstr "ব্যবহারকারী পাসওয়ার্ড দিয়ে login করতে পারবেন কি না। বন্ধ থাকলেও অন্য উপায়ে (যেমন Single Sign-On বা LDAP) login করতে পারেন।"
+msgstr "ব্যবহারকারী পাসওয়ার্ড দিয়ে লগইন করতে পারবেন কি না। বন্ধ থাকলেও অন্য উপায়ে (যেমন Single Sign-On বা LDAP) লগইন করতে পারেন।"
 
 msgid "block size"
 msgstr "ব্লকের আকার"
@@ -503,7 +503,7 @@ msgid "Enter a valid domain name."
 msgstr "সঠিক ডোমেইন নাম দিন।"
 
 msgid "ManagementForm data is missing or has been tampered with. Missing fields: %(field_names)s. You may need to file a bug report if the issue persists."
-msgstr "ManagementForm-এর তথ্য নেই বা বদলে গেছে। যে ঘরগুলো নেই: %(field_names)s। সমস্যা থেকে গেলে bug report করুন।"
+msgstr "ManagementForm-এর তথ্য নেই বা বদলে গেছে। যে ঘরগুলো নেই: %(field_names)s। সমস্যা থেকে গেলে বাগ রিপোর্ট করুন।"
 
 msgid "Please submit at least %(num)d form."
 msgid_plural "Please submit at least %(num)d forms."

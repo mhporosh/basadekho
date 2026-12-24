@@ -35,7 +35,7 @@ class PaymentSerializer(serializers.ModelSerializer):
         if attrs.get("method") in (Payment.Method.BKASH, Payment.Method.NAGAD, Payment.Method.BANK) and not attrs.get(
             "transaction_id"
         ):
-            raise serializers.ValidationError({"transaction_id": "Transaction ID দিন।"})
+            raise serializers.ValidationError({"transaction_id": "ট্রানজেকশন আইডি দিন।"})
         attrs.setdefault("paid_at", timezone.now())
         return attrs
 
@@ -73,7 +73,7 @@ class BillSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if self.instance and "tenancy" in attrs and attrs["tenancy"] != self.instance.tenancy:
-            raise serializers.ValidationError({"tenancy": "বিলের Tenancy বদলানো যাবে না।"})
+            raise serializers.ValidationError({"tenancy": "বিলটি অন্য ভাড়ায় সরানো যাবে না।"})
         if self.instance and "amount" in attrs and attrs["amount"] < self.instance.confirmed_total():
             raise serializers.ValidationError({"amount": "যত টাকা পরিশোধিত হয়েছে তার চেয়ে কম করা যাবে না।"})
         return attrs

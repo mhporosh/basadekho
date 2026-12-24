@@ -27,7 +27,7 @@ export function ListingCard({ listing: l, showStatus }: { listing: Listing; show
           <span className="font-normal text-cream/80">/{t("listing.month")}</span>
         </span>
         {showStatus && (
-          <span className="absolute right-3 top-3">
+          <span className="absolute right-3 top-3 flex rounded-full bg-white">
             <Badge status={l.status} group="listing_status" />
           </span>
         )}

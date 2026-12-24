@@ -33,25 +33,25 @@ class ReviewSerializer(serializers.ModelSerializer):
 
     def validate_rating(self, v):
         if not 1 <= v <= 5:
-            raise serializers.ValidationError("Rating ১ থেকে ৫ এর মধ্যে দিন।")
+            raise serializers.ValidationError("রেটিং ১ থেকে ৫ এর মধ্যে দিন।")
         return v
 
     def validate_tenancy(self, tenancy: Tenancy):
         user = self.context["request"].user
         if self.instance:
             if tenancy != self.instance.tenancy:
-                raise serializers.ValidationError("Tenancy বদলানো যাবে না।")
+                raise serializers.ValidationError("রিভিউ অন্য ভাড়ায় সরানো যাবে না।")
             return tenancy
         if not tenancy.is_party(user):
             # Only someone who really lived there (or let it) may review (design §7).
-            raise serializers.ValidationError("এই বাসার Tenancy তে আপনি ছিলেন না।")
+            raise serializers.ValidationError("এই বাসার ভাড়ায় আপনি ছিলেন না।")
         if tenancy.status not in (Tenancy.Status.NOTICE_GIVEN, Tenancy.Status.ENDED):
-            raise serializers.ValidationError("বাসা ছাড়ার নোটিশ দেওয়ার পর বা Tenancy শেষ হলে review দেওয়া যাবে।")
+            raise serializers.ValidationError("বাসা ছাড়ার নোটিশ দেওয়ার পর বা ভাড়া শেষ হলে রিভিউ দেওয়া যাবে।")
         if tenancy.start_date > timezone.localdate():
-            raise serializers.ValidationError("বাসায় ওঠার আগে review দেওয়া যাবে না।")
+            raise serializers.ValidationError("বাসায় ওঠার আগে রিভিউ দেওয়া যাবে না।")
         target = Review.Target.PROPERTY if user.pk == tenancy.tenant_id else Review.Target.TENANT
         if Review.objects.filter(tenancy=tenancy, target=target).exists():
-            raise serializers.ValidationError("এই Tenancy তে আপনি আগেই review দিয়েছেন।")
+            raise serializers.ValidationError("এই ভাড়ায় আপনি আগেই রিভিউ দিয়েছেন।")
         return tenancy
 
 
@@ -73,7 +73,7 @@ class ReportSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if not (attrs.get("listing") or attrs.get("review") or attrs.get("reported_user")):
-            raise serializers.ValidationError("কোন পোস্ট, review বা ব্যবহারকারীর বিরুদ্ধে অভিযোগ, তা বলুন।")
+            raise serializers.ValidationError("কোন পোস্ট, রিভিউ বা ব্যবহারকারীর বিরুদ্ধে অভিযোগ, তা বলুন।")
         if attrs.get("reported_user") == self.context["request"].user:
             raise serializers.ValidationError("নিজের বিরুদ্ধে অভিযোগ করা যায় না।")
         return attrs

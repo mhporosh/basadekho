@@ -34,11 +34,11 @@ class RentRequestSerializer(serializers.ModelSerializer):
     def validate_listing(self, listing):
         user = self.context["request"].user
         if listing.flat.building.owner_id == user.pk:
-            raise serializers.ValidationError("নিজের পোস্টে request পাঠানো যায় না।")
+            raise serializers.ValidationError("নিজের পোস্টে রিকোয়েস্ট পাঠানো যায় না।")
         if listing.status != Listing.Status.ACTIVE:
             raise serializers.ValidationError("এই পোস্টটি এখন চালু নেই।")
         if listing.requests.filter(tenant=user, status=RentRequest.Status.PENDING).exists():
-            raise serializers.ValidationError("এই পোস্টে আপনার একটি request আগেই অপেক্ষমাণ আছে।")
+            raise serializers.ValidationError("এই পোস্টে আপনার একটি রিকোয়েস্ট আগেই অপেক্ষমাণ আছে।")
         return listing
 
     def validate_move_in_date(self, value):
@@ -130,7 +130,7 @@ class TenantFormSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if self.instance is None and not (attrs.get("nid") or attrs.get("passport")):
-            raise serializers.ValidationError("NID অথবা passport নম্বর দিন।")
+            raise serializers.ValidationError("NID অথবা পাসপোর্ট নম্বর দিন।")
         return attrs
 
     @transaction.atomic
@@ -195,5 +195,5 @@ class TenantDocumentSerializer(serializers.ModelSerializer):
         has_file = bool(attrs.get("file"))
         hard = attrs.get("is_hard_copy", False)
         if has_file == hard:
-            raise serializers.ValidationError("ফাইল আপলোড করুন, অথবা hard copy সরাসরি দিয়েছেন চিহ্ন দিন (যেকোনো একটি)।")
+            raise serializers.ValidationError("ফাইল আপলোড করুন, অথবা হার্ড কপি সরাসরি দিয়েছেন চিহ্ন দিন (যেকোনো একটি)।")
         return attrs

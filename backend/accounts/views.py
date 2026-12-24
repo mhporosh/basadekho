@@ -78,7 +78,7 @@ class PasswordResetView(APIView):
 
     def post(self, request):
         if not settings.PASSWORD_RESET_WITHOUT_OTP:
-            return Response({"detail": "পাসওয়ার্ড reset এখন বন্ধ আছে।"}, status=status.HTTP_403_FORBIDDEN)
+            return Response({"detail": "পাসওয়ার্ড রিসেট এখন বন্ধ আছে।"}, status=status.HTTP_403_FORBIDDEN)
         s = PasswordResetSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         s.user.set_password(s.validated_data["new_password"])

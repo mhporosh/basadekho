@@ -29,7 +29,7 @@ def resolve(modeladmin, request, queryset):
     queryset.update(is_resolved=True)
 
 
-@admin.action(description="অভিযুক্ত review লুকান ও সমাধান করুন")
+@admin.action(description="অভিযুক্ত রিভিউ লুকান ও সমাধান করুন")
 def hide_reported_review(modeladmin, request, queryset):
     Review.objects.filter(reports__in=queryset).update(is_hidden=True)
     queryset.update(is_resolved=True)
