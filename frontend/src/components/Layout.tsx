@@ -9,6 +9,7 @@ import { ago } from "../lib/format";
 import { notificationLink, notificationText } from "../lib/notifications";
 import type { Conversation, Notification, Paginated } from "../lib/types";
 import { Logo } from "./Logo";
+import { WakingNote } from "./Waking";
 
 function Dot({ n }: { n: number }) {
   if (!n) return null;
@@ -199,6 +200,7 @@ export function Layout() {
           <span className="font-semibold text-wood">{t("app.name")}</span> · {t("app.tagline")}
         </p>
       </footer>
+      <WakingNote />
     </div>
   );
 }

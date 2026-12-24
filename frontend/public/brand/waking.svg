@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 11 230 230">
+<!-- The site icon, moving: the magnifier looks around while its windows light up one by one.
+     Shown while the server wakes up, on the site and in the admin (backend/templates/admin/waking.html). -->
+<style>
+.lens{transform-origin:126px 154px;animation:look 3.2s ease-in-out infinite}
+.w{fill:#F6C667;opacity:.12;animation:light 3.2s ease-in-out infinite}
+.w2{animation-delay:.3s}.w3{animation-delay:.6s}.w4{animation-delay:.9s}
+@keyframes look{0%,100%{transform:translate(-9px,3px) rotate(-7deg)}50%{transform:translate(9px,-3px) rotate(7deg)}}
+@keyframes light{0%,15%{opacity:.12}40%,70%{opacity:1}95%,100%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.lens,.w{animation:none}.w{opacity:1}}
+</style>
+<path fill="#48291D" d="M117 27Q128 17.4 139 27L236.7 112.2A13 13 0 0 1 219.6 131.8L217 129.5V189A12 12 0 0 1 193 189V108.5L128 51.5L63 108.5V189A12 12 0 0 1 39 189V129.5L36.4 131.8A13 13 0 0 1 19.3 112.2Z"/>
+<g class="lens">
+<path fill="#BA5C2B" d="M169.94 183.38A52 52 0 1 0 153.38 199.94L179.73 226.3A11.7 11.7 0 0 0 196.28 209.75Z"/>
+<g fill="#FBF5E9"><rect x="99" y="129" width="23" height="23" rx="4"/><rect x="130" y="129" width="23" height="23" rx="4"/><rect x="99" y="160" width="23" height="23" rx="4"/><rect x="130" y="160" width="23" height="23" rx="4"/></g>
+<rect class="w w1" x="99" y="129" width="23" height="23" rx="4"/><rect class="w w2" x="130" y="129" width="23" height="23" rx="4"/><rect class="w w3" x="130" y="160" width="23" height="23" rx="4"/><rect class="w w4" x="99" y="160" width="23" height="23" rx="4"/>
+</g>
+</svg>

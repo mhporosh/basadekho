@@ -1,5 +1,6 @@
 """Hosting pieces: cron URL, health check, first admin, Cloudinary storage, socket origins."""
 import io
+import json
 import os
 from unittest import mock
 
@@ -97,6 +98,25 @@ class CloudinaryStorageTests(SimpleTestCase):
         with mock.patch("cloudinary.uploader.destroy") as d:
             s.delete("tenant_documents/cd34.pdf")
         d.assert_called_once_with("tenant_documents/cd34.pdf", resource_type="raw", type="authenticated", invalidate=True)
+
+
+class AdminWakingTests(TestCase):
+    def test_service_worker_carries_the_waiting_page(self):
+        r = self.client.get("/admin-sw.js")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r["Content-Type"].startswith("text/javascript"))
+        self.assertIn("no-cache", r["Cache-Control"])
+        first = next(x for x in r.content.decode().splitlines() if x.startswith("const WAITING = "))
+        page = json.loads(first.removeprefix("const WAITING = ").removesuffix(";"))
+        self.assertIn("<svg", page)
+        self.assertIn("/api/health/", page)
+
+    def test_admin_answers_are_marked_and_register_the_worker(self):
+        r = self.client.get("/admin/login/")
+        self.assertContains(r, "/admin-sw.js")
+        self.assertEqual(r["X-BasaDekho"], "admin")
+        self.assertEqual(self.client.get("/admin/no-such-page/")["X-BasaDekho"], "admin")
+        self.assertNotIn("X-BasaDekho", self.client.get("/api/health/"))
 
 
 class SocketOriginTests(SimpleTestCase):

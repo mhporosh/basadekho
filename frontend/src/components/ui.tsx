@@ -15,6 +15,8 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { tone, type ChoiceGroup, CHOICES } from "../lib/choices";
+import { useServerStatus } from "../lib/server";
+import { Waking } from "./Waking";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -158,6 +160,8 @@ export function Spinner({ small }: { small?: boolean }) {
 
 export function Loading() {
   const { t } = useTranslation();
+  const asleep = useServerStatus() !== "up";
+  if (asleep) return <Waking />;
   return (
     <div className="flex items-center justify-center gap-3 py-16 text-wood-soft">
       <Spinner /> {t("common.loading")}

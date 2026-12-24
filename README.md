@@ -106,3 +106,5 @@ cd frontend && npm run typecheck && npm run build
 ## Deployment
 
 The API runs on Render (`render.yaml`), the site on Vercel (`frontend/vercel.json`), the database on Neon and files on Cloudinary. Monthly bills and reminders are started by an outside scheduler calling a secret-protected endpoint (`backend/core/cron.py`), so no background worker is needed. `backend/.env.example` lists every setting.
+
+Render's free server sleeps after 15 quiet minutes. The site wakes it and waits by itself (`frontend/src/lib/server.ts`), and `/admin` on the site opens the admin panel the same way, so share that address rather than Render's.

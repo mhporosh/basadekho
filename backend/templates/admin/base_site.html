@@ -11,6 +11,8 @@
 {% block extrahead %}{{ block.super }}
 <link rel="icon" type="image/svg+xml" href="{% static 'site/icon.svg' %}">
 <link rel="stylesheet" href="{% static 'basadekho/admin.css' %}">
+{# Shows our own waiting page when the server is asleep (admin/sw.js). #}
+<script>navigator.serviceWorker?.register("{% url 'admin-sw' %}", { scope: "/admin" }).catch(() => {});</script>
 {% endblock %}
 
 {% block branding %}

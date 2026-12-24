@@ -11,6 +11,8 @@ export default defineConfig({
     // Keep the browser's Host header so Django builds media URLs on this origin.
     proxy: {
       "/api": { target: backend, changeOrigin: false },
+      // /admin itself is a page of the site that opens the panel (AdminDoor); /admin/... is Django.
+      "^/(admin/|admin-sw\\.js|static/)": { target: backend, changeOrigin: false },
       "/media": { target: backend, changeOrigin: false },
       "/ws": { target: backend.replace(/^http/, "ws"), ws: true, changeOrigin: false },
     },

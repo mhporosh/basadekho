@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-import { api, setSessionExpiredHandler, tokens } from "./api";
+import { api, ApiError, setSessionExpiredHandler, tokens } from "./api";
 import type { User } from "./types";
 
 type AuthResponse = { access: string; refresh: string; user: User };
@@ -34,7 +34,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!tokens.get()) return;
     api<User>("/auth/me/")
       .then(setUser)
-      .catch(() => tokens.clear())
+      // Only a refusal ends the session; a server problem must not log anyone out.
+      .catch((e) => e instanceof ApiError && e.status < 500 && tokens.clear())
       .finally(() => setLoading(false));
   }, [logout]);
 

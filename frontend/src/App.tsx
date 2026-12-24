@@ -4,6 +4,7 @@ import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router
 
 import { Layout } from "./components/Layout";
 import { Empty, Loading } from "./components/ui";
+import { AdminDoor } from "./components/Waking";
 import { useAuth } from "./lib/auth";
 import { LoginPage, RegisterPage } from "./pages/Auth";
 import { BillsPage } from "./pages/Bills";
@@ -51,6 +52,7 @@ function NotFound() {
 export default function App() {
   return (
     <Routes>
+      <Route path="admin/*" element={<AdminDoor />} />
       <Route element={<Layout />}>
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />

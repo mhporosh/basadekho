@@ -1,10 +1,6 @@
 /** Small fetch wrapper for the DRF API: JWT with automatic refresh. */
 
-/**
- * Where the backend lives. Empty in development (Vite proxies /api and /ws);
- * in production the full Render address, e.g. https://basadekho-api.onrender.com
- */
-export const API_ORIGIN = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "") || window.location.origin;
+import { API_ORIGIN, request } from "./server";
 
 /** The live socket address, on the backend's host. */
 export function socketUrl(access: string) {
@@ -48,23 +44,25 @@ export function setSessionExpiredHandler(fn: () => void) {
   onSessionExpired = fn;
 }
 
-let refreshing: Promise<string | null> | null = null;
+let refreshing: Promise<string | null | undefined> | null = null;
 
-export function refreshAccess(): Promise<string | null> {
+/** A new access token; null when the server refuses (log in again), undefined when it can't be reached. */
+export function refreshAccess(): Promise<string | null | undefined> {
   const t = tokens.get();
   if (!t?.refresh) return Promise.resolve(null);
-  refreshing ??= fetch(buildUrl("/api/auth/refresh/"), {
+  refreshing ??= request(buildUrl("/api/auth/refresh/"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ refresh: t.refresh }),
   })
     .then(async (r) => {
+      if (r.status >= 500) return undefined;
       if (!r.ok) return null;
       const data = await r.json();
       tokens.set({ access: data.access, refresh: data.refresh ?? t.refresh });
       return data.access as string;
     })
-    .catch(() => null)
+    .catch(() => undefined)
     .finally(() => {
       refreshing = null;
     });
@@ -91,7 +89,7 @@ async function send(path: string, opts: Options, access?: string) {
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(opts.body);
   }
-  return fetch(buildUrl(path, opts.query), { method: opts.method ?? (body ? "POST" : "GET"), headers, body });
+  return request(buildUrl(path, opts.query), { method: opts.method ?? (body ? "POST" : "GET"), headers, body });
 }
 
 async function authedFetch(path: string, opts: Options) {
@@ -99,6 +97,7 @@ async function authedFetch(path: string, opts: Options) {
   if (res.status === 401 && tokens.get()?.refresh) {
     const fresh = await refreshAccess();
     if (fresh) res = await send(path, opts, fresh);
+    else if (fresh === undefined) throw new Error("server unreachable");
     else {
       tokens.clear();
       onSessionExpired();

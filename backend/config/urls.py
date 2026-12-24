@@ -3,7 +3,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from core import cron
+from core import cron, views
 
 admin.site.site_header = "বাসা দেখো অ্যাডমিন"
 admin.site.site_title = "বাসা দেখো অ্যাডমিন"
@@ -11,6 +11,7 @@ admin.site.index_title = "পরিচালনা"
 admin.site.site_url = settings.FRONTEND_URL
 
 urlpatterns = [
+    path("admin-sw.js", views.admin_service_worker, name="admin-sw"),
     path("admin/", admin.site.urls),
     path("api/health/", cron.health),
     path("api/cron/<slug:job>/", cron.run_job),

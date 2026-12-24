@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode }
 
 import { refreshAccess, socketUrl, tokens } from "./api";
 import { useAuth } from "./auth";
+import { wake } from "./server";
 
 /** Everything the server pushes over /ws/ (see backend chat/consumers.py). */
 export type SocketEvent =
@@ -52,7 +53,10 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       sock.onclose = async (ev) => {
         window.clearInterval(ping);
         if (stopped) return;
+        if (ev.code === 1006) await wake(); // dropped or refused: the server may be asleep
+        if (stopped) return;
         if (ev.code === 4401 || ev.code === 1006) await refreshAccess();
+        if (stopped) return;
         retry = Math.min(retry + 1, 6);
         timer = window.setTimeout(connect, 1000 * 2 ** retry);
       };

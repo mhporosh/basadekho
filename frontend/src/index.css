@@ -17,6 +17,11 @@
   --color-warn: #9a6700;
   --color-bad: #a3301f;
   --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --animate-slide: slide 1.6s ease-in-out infinite; /* progress bar while the server wakes up */
+  @keyframes slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+  }
 }
 
 /* Page colours and font size are classes on <html>/<body> in index.html. */

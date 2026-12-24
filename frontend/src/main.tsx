@@ -9,7 +9,10 @@ import App from "./App";
 import { ToastProvider } from "./components/ui";
 import { ApiError } from "./lib/api";
 import { AuthProvider } from "./lib/auth";
+import { keepReady } from "./lib/server";
 import { SocketProvider } from "./lib/socket";
+
+keepReady();
 
 const queryClient = new QueryClient({
   defaultOptions: {

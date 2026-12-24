@@ -1,4 +1,4 @@
-"""The site logo for the admin header, drawn from frontend/public/brand/basadekho-logo.svg."""
+"""The site's artwork (frontend/public/brand) for the admin: the header logo and the waiting page's house."""
 import os
 import xml.etree.ElementTree as ET
 from functools import lru_cache
@@ -44,3 +44,13 @@ def _light_logo() -> str:
 def basadekho_logo():
     svg = _light_logo()
     return mark_safe(svg) if svg else format_html('<span class="bd-logo-text">বাসা দেখো</span>')
+
+
+@register.simple_tag
+def waking_house():
+    """The animated house, inline: the waiting page is shown while the server can't serve files."""
+    path = finders.find(os.path.join("site", "brand", "waking.svg"))
+    if not path:
+        return ""
+    with open(path, encoding="utf-8") as f:
+        return mark_safe(f.read())

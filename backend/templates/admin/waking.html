@@ -1,0 +1,43 @@
+{% load static basadekho_admin %}<!doctype html>
+{# Kept in the browser by the service worker (admin/sw.js) and shown while Render starts the server, so everything is inline. #}
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>অ্যাডমিন প্যানেল খুলছে… | বাসা দেখো</title>
+<style>
+/* The admin has already loaded these fonts, so the browser has them cached. */
+@font-face { font-family: "Hind Siliguri"; font-weight: 400; src: url("{% static 'basadekho/fonts/hind-siliguri-bengali-400-normal.woff2' %}") format("woff2"); unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 600; src: url("{% static 'basadekho/fonts/hind-siliguri-bengali-600-normal.woff2' %}") format("woff2"); unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 400; src: url("{% static 'basadekho/fonts/hind-siliguri-latin-400-normal.woff2' %}") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fbf5e9; color: #48291d; font-family: "Hind Siliguri", system-ui, sans-serif; line-height: 1.6; text-align: center; }
+main { max-width: 28rem; padding: 2.5rem 1rem; }
+svg { width: 8rem; height: 8rem; }
+h1 { margin: 1.25rem 0 0.25rem; font-size: 1.125rem; font-weight: 600; }
+p { margin: 0; font-size: 0.875rem; color: #6b4a3a; }
+.bar { width: 12rem; height: 6px; margin: 1.25rem auto 0; border-radius: 99px; background: #ead9c2; overflow: hidden; }
+.bar i { display: block; width: 40%; height: 100%; border-radius: 99px; background: #ba5c2b; animation: slide 1.6s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+</style>
+</head>
+<body>
+<main role="status">
+  {% waking_house %}
+  <h1>অ্যাডমিন প্যানেল খুলছে…</h1>
+  <p id="note">কিছুক্ষণ কেউ না এলে server ঘুমিয়ে পড়ে। সাধারণত এক মিনিটের মধ্যে চালু হয়, reload করতে হবে না।</p>
+  <div class="bar"><i></i></div>
+</main>
+<script>
+setTimeout(() => { document.getElementById("note").textContent = "স্বাভাবিকের চেয়ে বেশি সময় লাগছে। নিজে থেকেই আবার চেষ্টা চলছে…"; }, 90000);
+(async function check() {
+  try {
+    const r = await fetch("/api/health/", { cache: "no-store", signal: AbortSignal.timeout(10000) });
+    // A fresh GET of the same address: reload() would offer to send a form again.
+    if (r.ok && (await r.json()).ok === true) return location.replace(location.pathname + location.search);
+  } catch {}
+  setTimeout(check, 2000);
+})();
+</script>
+</body>
+</html>
