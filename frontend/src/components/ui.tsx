@@ -61,6 +61,31 @@ export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputEleme
   return <input className={cx(fullWidth(className), inputBase, className)} {...rest} />;
 }
 
+/** Password box with an eye button that shows or hides what was typed. */
+export function PasswordInput({ className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+  const { t } = useTranslation();
+  const [shown, setShown] = useState(false);
+  return (
+    <span className="relative block">
+      {/* Edge draws its own eye; ours replaces it. */}
+      <Input type={shown ? "text" : "password"} className={cx("pr-11 [&::-ms-reveal]:hidden", className)} {...rest} />
+      <button
+        type="button"
+        onClick={() => setShown((s) => !s)}
+        aria-label={t(shown ? "auth.hide_password" : "auth.show_password")}
+        title={t(shown ? "auth.hide_password" : "auth.show_password")}
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-wood-soft hover:text-door"
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          {shown && <path d="M4 4l16 16" />}
+        </svg>
+      </button>
+    </span>
+  );
+}
+
 export function Textarea({ className, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea className={cx(fullWidth(className), inputBase, "min-h-24", className)} {...rest} />;
 }

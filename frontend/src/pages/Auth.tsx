@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import { LogoSlogan } from "../components/Logo";
-import { Alert, Button, Card, Check, Field, Input } from "../components/ui";
+import { Alert, Button, Card, Check, Field, Input, PasswordInput } from "../components/ui";
 import { errorText, fieldErrors } from "../lib/api";
 import { useAuth } from "../lib/auth";
 
@@ -55,7 +55,7 @@ export function LoginPage() {
           <Input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" required />
         </Field>
         <Field label={t("auth.password")}>
-          <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
+          <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
         </Field>
         <Button className="w-full" loading={busy}>
           {t("auth.login")}
@@ -113,7 +113,7 @@ export function RegisterPage() {
           <Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} inputMode="tel" placeholder="01XXXXXXXXX" required />
         </Field>
         <Field label={t("auth.password")} error={errs.password} hint={t("auth.password_hint")}>
-          <Input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" minLength={8} required />
+          <PasswordInput value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" minLength={8} required />
         </Field>
         <fieldset>
           <legend className="mb-2 text-sm font-medium">{t("auth.i_am")}</legend>

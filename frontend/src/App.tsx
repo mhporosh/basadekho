@@ -13,7 +13,7 @@ import { ListingEditorPage, MyListingsPage } from "./pages/landlord/Listings";
 import { PropertiesPage } from "./pages/landlord/Properties";
 import { ListingDetailPage } from "./pages/ListingDetail";
 import { NotificationsPage } from "./pages/Notifications";
-import { ProfilePage } from "./pages/Profile";
+import { ProfileEditPage, ProfilePage } from "./pages/Profile";
 import { RequestsPage } from "./pages/Requests";
 import { SavedPage, SearchPage } from "./pages/Search";
 import { TenanciesPage } from "./pages/Tenancies";
@@ -75,6 +75,7 @@ export default function App() {
           <Route path="bills" element={<BillsPage />} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="profile" element={<ProfilePage />} />
+          <Route path="profile/edit" element={<ProfileEditPage />} />
           <Route path="landlord/properties" element={<LandlordOnly><PropertiesPage /></LandlordOnly>} />
           <Route path="landlord/listings" element={<LandlordOnly><MyListingsPage /></LandlordOnly>} />
           <Route path="landlord/listings/new" element={<LandlordOnly><ListingEditorPage /></LandlordOnly>} />

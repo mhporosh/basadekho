@@ -6,6 +6,7 @@ function parentOf(path: string) {
   if (path.startsWith("/landlord/listings/")) return "/landlord/listings";
   if (path.startsWith("/tenancies/")) return "/tenancies";
   if (path.startsWith("/chat/")) return "/chat";
+  if (path.startsWith("/profile/")) return "/profile";
   return "/";
 }
 
